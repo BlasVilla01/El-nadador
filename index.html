@@ -50,12 +50,71 @@ input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--b
 .tr b{position:absolute;top:2px;font-size:17px}
 .tap{width:100%;height:110px;margin-top:12px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-size:20px;font-weight:800;touch-action:manipulation}
 .tap:active{transform:scale(.97)}
+.big{font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.two{display:flex;gap:10px}.two .tap{height:96px;margin-top:10px}
+.mb{position:relative;height:30px;background:var(--bd);border-radius:8px;margin:14px 0}
+.zn{position:absolute;top:0;height:100%;background:var(--good);opacity:.7;border-radius:8px}
+#mk{position:absolute;top:-5px;width:6px;height:40px;background:var(--fg);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cell{height:74px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);font-size:30px;touch-action:manipulation}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}
+.mbtn{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+.ovr{color:var(--gold);font-weight:800}
+.card{background:linear-gradient(160deg,#0a7bbf,#06304a 70%);color:#fff;border:3px solid var(--gold);border-radius:20px;padding:20px;margin-bottom:12px}
+.card .top{justify-content:flex-start;gap:14px;padding:0}
+.ovrb{font-size:56px;font-weight:800;color:#f3d57a;line-height:1}
+.ttl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.nmc{font-size:22px;font-weight:800}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:14px}
+.lg{font-size:13px;margin-top:4px}
+label{display:block;margin-top:10px;font-size:14px}
+button{-webkit-tap-highlight-color:transparent}
+.tap,.cell{touch-action:none;-webkit-touch-callout:none}
+.tap small{display:block;font-size:12px;opacity:.85;letter-spacing:.1em}
+.two .pad{height:130px;font-size:24px}
+.ctl{position:sticky;bottom:6px;background:var(--bg);padding:2px 0 6px;z-index:6}
+.hh{display:flex;gap:14px;align-items:center}
+.mdb{text-align:center;min-width:96px;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:6px 10px}
+.mdb small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.mdb b{font-size:50px;line-height:1;color:var(--gold)}
+.bump{animation:bump .6s ease-out}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3);box-shadow:0 0 18px var(--gold)}100%{transform:scale(1)}}
+.hi{flex:1}
+.big2{font-size:15px;font-weight:700;grid-template-columns:70px 1fr 34px;margin-top:6px}
+.big2 .t{height:13px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:10px}
+.sc{font-size:13px}.sc span{display:block;color:var(--muted)}.sc b{font-size:21px}
+.sc .t{height:8px;margin-top:3px}
+.tcs{display:grid;gap:10px;margin:10px 0}
+.tc{display:flex;flex-direction:column;text-align:left;background:var(--bg);color:var(--fg);border:2px solid var(--bd);border-radius:14px;padding:14px}
+.tc b{font-size:18px}.tc span{font-size:20px;font-weight:800;color:var(--acc);margin-top:2px}.tc small{color:var(--muted)}
+.tc.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.cdn{font-size:96px;font-weight:900;text-align:center;line-height:1;margin:6px 0;color:var(--acc);min-height:100px}
+.cdn.sm{font-size:30px;min-height:56px;padding-top:12px}
+.cdn.pop2{animation:pop .5s ease-out both}
+.sum{background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:18px;margin-bottom:12px}
+.mrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.mcol{text-align:center;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:8px 14px}
+.mcol small{display:block;font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.mcol b{font-size:56px;line-height:1;color:var(--gold)}
+.arr{font-size:30px;color:var(--muted)}
+.dl{text-align:center;font-size:24px;font-weight:900;margin-top:8px;animation:pop .6s ease-out both}
+.gu{color:var(--good)}.gd{color:var(--bad)}.ge{color:var(--muted)}
+.ledger{border:1px solid var(--bd);border-radius:12px;padding:2px 12px}
+.lr{display:grid;grid-template-columns:1fr auto 80px;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.lr:last-child{border:0}.lr b:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.tot span{text-align:center;flex:1}.tot b{display:block;font-size:22px}
+.news{background:var(--bg);border:2px dashed var(--muted);border-radius:12px;padding:10px 12px;margin:12px 0;font-family:Georgia,"Times New Roman",serif}
+.news .hl{font-weight:700;margin-top:6px;line-height:1.35}
+.news .vs{font-size:13px;color:var(--muted);margin-top:8px;font-family:system-ui,sans-serif}
+.rvl .tr{outline:2px solid var(--bad)}
 </style>
 </head>
 <body>
-<div class="w"><div class="hud" id="hud"></div><div id="app"></div></div>
+<div class="w"><div class="top"><b>🏊 El Nadador Argentino</b><button class="mbtn" onclick="menu()">☰ Menú</button></div><div id="mp" class="box" style="display:none"></div><div class="hud" id="hud"></div><div id="app"></div></div>
 <script>
-var N={en:"Energía",ela:"Elasticidad",des:"Deslizamiento",fue:"Fuerza",rap:"Rapidez",res:"Resistencia",con:"Confianza"};
+var N={fa:"Fama",en:"Energía",ela:"Elasticidad",des:"Deslizamiento",fue:"Fuerza",rap:"Rapidez",res:"Resistencia",con:"Confianza"};
 var K=["ela","des","fue","rap","res","con"];
 var RG={P:["Buenos Aires","Ciudad de Buenos Aires","Córdoba","Santa Fe","Entre Ríos","La Pampa"],C:["Mendoza","San Juan","San Luis","La Rioja"],NO:["Salta","Jujuy","Tucumán","Catamarca","Santiago del Estero"],NE:["Corrientes","Misiones","Chaco","Formosa"],PA:["Neuquén","Río Negro","Chubut","Santa Cruz","Tierra del Fuego"]};
 var RB={P:[{des:5},"Región pampeana: muchas piletas y torneos (+5 Deslizamiento)"],C:[{res:6},"Cuyo: entrenás con altura (+6 Resistencia)"],NO:[{ela:5},"NOA: clima cálido que te suelta el cuerpo (+5 Elasticidad)"],NE:[{fue:5},"NEA: entrenás en ríos con corriente (+5 Fuerza)"],PA:[{con:6},"Patagonia: el frío te hace fuerte de cabeza (+6 Confianza)"]};
@@ -90,86 +149,252 @@ var Z=[
 ["¿Qué pasa si un nadador se adelanta en la salida?",["Se descalifica","Nada igual","Repite la prueba"],0],
 ["¿Cuáles son los cuatro estilos del combinado individual?",["Mariposa, espalda, pecho y libre","Crol, pecho y dos más de espalda","Solo crol y pecho"],0],
 ["¿Para qué sirve tomar líquido durante un torneo largo?",["Mantener energía y rendimiento","Hacer más peso","Nada, es solo costumbre"],0]];
+function nw(a,k){P.u=P.u||{};var u=P.u[k]=P.u[k]||[],f=a.filter(function(e){return u.indexOf(e[0])<0});if(!f.length){u.length=0;f=a}var e=pk(f,1)[0];u.push(e[0]);return e}
+function evp(){var a=P.age;return(a<14?EVK:a<19?EVT:EVA).concat(T)}
+var EVK=[
+["Hace mucho frío y tu mamá te lleva al club igual.",[["Entro con ganas",{con:5,res:2,en:-6}],["Me quedo en casa con chocolate caliente",{en:8,con:-3}],["Hago un calentamiento extra en seco",{ela:4,en:-3}]]],
+["En el club hay un torneo interno de relevos con tus amigos.",[["Nado fuerte por mi equipo",{rap:4,con:5,en:-8}],["Guardo fuerzas para el torneo de verdad",{en:5,con:-1}],["Animo a mis amigos desde el borde",{con:4}]]],
+["El profe de gimnasia propone jugar al waterpolo con todo el curso.",[["Juego a pleno",{fue:5,res:3,en:-10}],["Juego tranquilo",{fue:2,con:3,en:-4}],["Prefiero mirar",{en:4}]]],
+["Hoy toca patada con tabla.",[["Pateo sin parar",{fue:5,rap:2,en:-9}],["Pateo concentrado en la técnica",{des:5,en:-4}],["Me distraigo charlando",{con:4,des:-2}]]],
+["Tu primo te ofrece golosinas antes de entrenar.",[["Me como todas",{rap:-2,con:3,en:-6}],["Guardo una para después",{con:2,en:2}],["Las rechazo con una sonrisa",{con:1,en:4}]]],
+["Hoy practican el viraje con voltereta.",[["Lo repito veinte veces",{des:5,rap:3,en:-10}],["Me mareo y paro",{con:-3,en:2}],["Lo practico con ayuda del técnico",{des:4,con:3,en:-4}]]]];
+var EVT=[
+["Tus amigos de la escuela te invitan a una juntada el sábado a la noche.",[["Voy un rato y me cuido",{con:5,en:-5}],["No voy, mañana entreno",{res:3,con:-4,en:4}],["Voy y me quedo hasta tarde",{con:8,res:-3,en:-16}]]],
+["Tenés exámenes finales y entrenamiento a la mañana.",[["Madrugo para repasar y entreno",{con:2,en:-12}],["Falto a un entrenamiento",{res:-2,en:8}],["Entreno y estudio en el colectivo",{con:3,en:-6}]]],
+["El club te propone dar clases a los más chicos.",[["Acepto, se aprende enseñando",{des:3,con:6,en:-8}],["Prefiero no sumar obligaciones",{en:5}],["Doy una sola clase para probar",{con:3,en:-4}]]],
+["Tu mejor amigo del equipo se va a otro club.",[["Le deseo suerte y sigo enfocado",{con:6,en:-2}],["Me enojo y me desmotivo",{con:-6}],["Hablo con el técnico para sumar gente nueva",{con:4,en:-3}]]],
+["Tu entrenador sugiere trabajar la mentalidad con un psicólogo deportivo.",[["Voy con ganas",{con:8,en:-4}],["Voy sin muchas ganas",{con:3}],["No creo que sirva",{con:-3,en:3}]]],
+["Hay doble turno de gimnasio con pesas.",[["Levanto fuerte con buena técnica",{fue:7,en:-14}],["Hago un circuito liviano",{fue:3,ela:2,en:-6}],["Salteo el gimnasio",{fue:-3,en:6}]]]];
+var EVA=[
+["Te ofrecen un trabajo que choca con tus horarios de entrenamiento.",[["Lo rechazo para seguir nadando",{con:3,res:3,en:-4}],["Lo acepto y entreno de noche",{con:2,en:-12}],["Negocio horarios flexibles",{con:6,en:-5}]]],
+["Un sponsor local te ofrece equipamiento nuevo.",[["Acepto y pruebo todo",{con:6,des:3}],["Pido solo lo que uso",{con:3}],["Dudo y no respondo",{con:-2}]]],
+["Te citan a un campus de selección de la CADDA.",[["Voy con todo",{con:6,rap:3,en:-12}],["Voy a ver cómo es",{con:3,en:-6}],["Me quedo entrenando en casa",{res:2,con:-3}]]],
+["Sentís una molestia crónica en la espalda.",[["Consulto con un médico del deporte",{ela:5,en:4}],["Aguanto y sigo",{fue:3,ela:-5,en:-8}],["Hago pilates y trabajo de core",{ela:4,fue:2,en:-6}]]],
+["Tu pareja quiere hacer un viaje largo en plena temporada.",[["Viajo y entreno donde pueda",{con:5,res:-3,en:-8}],["Lo pospongo",{con:-2,en:3}],["Lo hacemos corto, un fin de semana",{con:5,en:-3}]]],
+["Un chico del club te pide consejos.",[["Le doy toda mi experiencia",{con:7,en:-3}],["Le doy dos consejos rápidos",{con:3}],["Estoy muy ocupado",{con:-1,en:2}]]]];
+V.push(["Mañana tenés competencia y el hotel te dio una habitación ruidosa.",[["Pido cambiar de habitación",{en:8,con:2}],["Uso tapones y duermo igual",{en:5}],["Me quedo con el celular",{en:-10,con:-3}]]],
+["Mañana tenés competencia. Te llegan mensajes de apoyo de tu familia.",[["Los leo y me emociono",{con:8}],["Los guardo para después",{con:2}],["Me siento presionado",{con:-6}]]],
+["Mañana tenés competencia y el hotel tiene pileta libre.",[["Nado 10 minutos suaves",{des:3,ela:2,en:-3}],["Me quedo afuera",{en:4}],["Hago carrera con otros nadadores",{rap:3,con:3,en:-12}]]]);
+M.push(["Hay viento y frío en la pileta al aire libre.",[["Me abrigo y entro en calor extra",{ela:3,en:-4}],["Me saco el abrigo enseguida",{con:-2,en:-8}],["Me concentro en lo mío",{con:5}]]],
+["Se atrasa tu serie 30 minutos.",[["Mantengo el calor con movilidad",{ela:4,en:-3}],["Me siento a esperar",{rap:-3,en:3}],["Escucho música",{con:5}]]],
+["Un rival te dice algo para ponerte nervioso.",[["Lo ignoro y respiro",{con:7}],["Le contesto",{con:-5,en:-3}],["Lo miro y sonrío",{con:4}]]]);
+Z.push(["En el 200 combinado individual, ¿en qué orden se nada?",["Mariposa, espalda, pecho y libre","Libre, pecho, espalda y mariposa","Espalda, libre, pecho y mariposa"],0],
+["En pecho, ¿qué patada se usa?",["Patada de pecho, tipo rana","Patada alterna de crol","Solo delfín"],0],
+["¿Cuántos largos son 200 m en una pileta de 50 m?",["4","2","8"],0],
+["¿Qué significa la sigla CADDA?",["Confederación Argentina de Deportes Acuáticos","Club Argentino de Deportes y Atletismo","Comité Argentino de Natación"],0],
+["¿Qué conviene hacer antes de entrenar fuerte?",["Entrar en calor","Comer un asado","Dormir una siesta"],0],
+["En crol, ¿cómo se mueven los brazos?",["De forma alternada","A la vez","Solo uno"],0],
+["¿Por qué importa la técnica de la salida?",["Da ventaja desde el primer segundo","No importa","Solo por prolijidad"],0],
+["¿Cuál es la prueba de pileta más larga para mayores?",["1500 metros libres","400 metros","200 combinado"],0],
+["¿Cómo se sale en espalda?",["Desde adentro del agua, agarrado al borde","Con salto desde el taco","Corriendo"],0]);
+var MQ=[["400 metros en pileta de 50 m: ¿cuántos largos son?",["8","4","16"],0],
+["100 metros en pileta de 25 m: ¿cuántos virajes hacés?",["3","4","2"],0],
+["Pasás los 50 m en 28 s y llegás a los 100 m en 58 s. ¿Cuánto tardó el segundo 50?",["30 s","28 s","32 s"],0],
+["1500 m en pileta de 50 m: ¿cuántos largos?",["30","15","60"],0],
+["Bajás 0,5 s por mes. ¿Cuánto bajás en 6 meses?",["3 s","2 s","6 s"],0],
+["En un 200 combinado, ¿cuántos metros nadás de cada estilo?",["50","25","100"],0]];
+var RVN=["Santiago Ferreyra","Valentina Acosta","Ignacio Peralta","Camila Rojas","Federico Domínguez","Lucía Benítez","Matías Giménez","Julieta Sosa"],PR=["La Gaceta Acuática","Revista Brazada","Diario del Club","Radio Pileta","Natación Hoy"];
+function press(){var R=P.rv,up=R.m>ovr(),e;
+if(Math.random()<.55){if(up)e=['Un periodista te pregunta por <b>'+R.n+'</b> ('+R.k+'), que tiene más media que vos ('+R.m+' contra '+ovr()+'). Dice que todavía no estás a su nivel.',[["Respondo en la pileta, no en la prensa",{con:5,rap:2}],["Lo elogio y digo que aprendo de él",{con:3,fa:4}],["Lo provoco: le digo que lo voy a alcanzar",{con:7,fa:6,en:-4,rv:2}]]];
+else e=['Un periodista te dice que le venís ganando a <b>'+R.n+'</b> ('+R.w+' a '+R.l+' en el historial) y que toda la presión es tuya.',[["Digo que el rival es peligroso",{con:3,fa:3}],["Me muestro confiado",{con:6,fa:5,en:-3}],["Digo que ya lo superé",{con:4,fa:7,rv:3}]]]}
+else e=pk([['Una radio te invita a una entrevista larga antes de la competencia.',[["Voy y hablo de mi esfuerzo",{fa:6,con:3,en:-6}],["Voy cinco minutos",{fa:3,en:-2}],["No voy, me concentro",{con:2,fa:-2,en:4}]]],['Los hinchas de tu club te esperan para sacarse fotos.',[["Me saco fotos con todos",{fa:5,con:5,en:-6}],["Solo con los chicos",{fa:3,con:4}],["Me encierro a concentrarme",{con:-1,en:4}]]]],1)[0];
+evt(e,"Prensa")}
+function riv(p,rv,nm){var R=P.rv,ri=rv.findIndex(function(x){return x.rv})+1,win=p<ri;if(win)R.w++;else R.l++;var f=R.n.split(" ")[0],hl=[];
+if(R.w>=3)ach("rv3","Le ganaste 3 duelos a tu rival ⚔️");if(R.w>=6)ach("rv6","Le ganaste 6 duelos a tu rival ⚔️⚔️");
+hl.push(win?P.n+" le gana el duelo a "+R.n+": el historial está "+R.w+" a "+R.l:R.n+" volvió a ganarle a "+P.n+" en el "+nm);
+if(p==1)hl.push("¡"+P.n+" se queda con el "+nm+"!");else if(p>6)hl.push("Dudas en "+P.club+": "+P.n+" no pudo con la presión");
+if(P.ps>=3)hl.push("Racha de "+P.ps+" podios seguidos: ¿el próximo fenómeno de "+P.prov+"?");
+if(!win&&R.m>ovr())hl.push("«"+f+": no me preocupa "+P.n+"»");else if(win&&R.m<ovr())hl.push("«"+f+": la próxima no me gana»");
+if(P.st.fa>=60)hl.push("Fama en alza: "+P.n+" ya es tapa en "+P.prov);
+var h='<div class="news"><div class="day">📰 '+pk(PR,1)[0]+'</div>';pk(hl,Math.min(2,hl.length)).forEach(function(x){h+='<div class="hl">'+x+'</div>'});
+return h+'<div class="vs">⚔️ '+R.n+' terminó '+ri+'º · Historial: '+R.w+' ganados, '+R.l+' perdidos</div></div>'}
+function vr(l,a,b){var d=a-b;return'<div class="lr"><span>'+l+'</span><span class="ge">vos <b>'+a+'</b> · él <b>'+b+'</b></span><b class="'+(d>0?"gu":d<0?"gd":"ge")+'">'+(d>0?"▲ +"+d:d<0?"▼ "+d:"■ 0")+'</b></div>'}
+function vsBox(){var R=P.rv,t=[];if(R.md>P.m)t.push("Tiene "+(R.md-P.m)+" medallas más que vos");if(R.sn>(P.spn||0))t.push("Tiene "+(R.sn-(P.spn||0))+" sponsors más");if(R.m>ovr())t.push("Te saca "+(R.m-ovr())+" puntos de media");
+return'<p class="day" style="margin:14px 0 4px">⚔️ Tu rival: '+R.n+' · '+R.k+'</p><div class="ledger">'+vr("Media",ovr(),R.m)+vr("Medallas",P.m,R.md)+vr("Sponsors",P.spn||0,R.sn)+vr("Duelos",R.w,R.l)+'</div>'+(t.length?'<p class="m">😤 '+t.join(". ")+'.</p>':'<p class="m">😎 Por ahora le llevás ventaja en todo.</p>')}
+function news(m,d){var R=P.rv,hl=[R.m>ovr()?R.n+" sigue por delante: media "+R.m+" contra "+ovr()+" de "+P.n:P.n+" ya superó a "+R.n+" en media ("+ovr()+" a "+R.m+")"];
+if(m>=3)hl.push("Temporada soñada para "+P.n+" en "+P.club);else if(m==0)hl.push("Temporada sin medallas: la prensa pide cambios en "+P.club);
+if(d>=8)hl.push("Salto de nivel: "+P.n+" mejoró "+d+" puntos de media");else if(d<0)hl.push("Preocupa el bajón de "+P.n+": perdió "+(-d)+" puntos de media");
+return'<div class="news"><div class="day">📰 '+pk(PR,1)[0]+' · Titulares de la temporada</div>'+hl.map(function(x){return'<div class="hl">'+x+'</div>'}).join("")+'<div class="vs">Fama: '+P.st.fa+' · Sponsors: '+(P.spn||0)+'</div></div>'}
 var RN=["Martina","Lucas","Camila","Joaquín","Valentina","Tomás","Sofía","Bruno","Julieta","Franco","Agustina","Mateo","Lola","Nicolás"];
 var TR=["Pasan tres semanas de entrenamiento…","Pasan los días en el club…","Llega el fin de semana…","Pasa un mes de rutina…"];
 var P,S,app=document.getElementById("app"),hud=document.getElementById("hud"),timer;
 function cl(v){return Math.max(0,Math.min(100,v))}
 function pk(a,n){return a.slice().sort(function(){return Math.random()-.5}).slice(0,n)}
-function chips(c){var h='<div class="ch">';for(var s in c)h+='<span class="c '+(c[s]>0?'up':'dn')+'">'+(c[s]>0?'+':'')+c[s]+' '+N[s]+'</span>';return h+'</div>'}
+function chips(c){var h='<div class="ch">';for(var s in c)h+=s=="rv"?'<span class="c dn">😠 Tu rival se motiva</span>':'<span class="c '+(c[s]>0?'up':'dn')+'">'+(c[s]>0?'+':'')+c[s]+' '+N[s]+'</span>';return h+'</div>'}
 function cat(a){return a<12?"Infantiles":a<14?"Menores":a<16?"Cadetes":a<19?"Juveniles":"Mayores"}
-function bars(){if(!P)return;var s=P.st,h='<div class="box"><div class="day">'+P.n+' · '+P.prov+' · '+P.age+' años · '+cat(P.age)+'</div><div class="r en"><span>'+N.en+'</span><div class="t"><i style="width:'+s.en+'%"></i></div><b>'+s.en+'</b></div>';
-K.forEach(function(k){h+='<div class="r"><span>'+N[k]+'</span><div class="t"><i style="width:'+s[k]+'%"></i></div><b>'+s[k]+'</b></div>'});hud.innerHTML=h+'</div>'}
-function setup(){P=null;hud.innerHTML="";var o="";for(var r in RG)RG[r].forEach(function(p){o+='<option value="'+r+'|'+p+'">'+p+'</option>'});
-app.innerHTML='<div class="box"><h1>🏊 El Nadador Argentino</h1><p class="m">Vivís la carrera completa de un nadador argentino, desde los 10 años (Infantiles) hasta los 30. Pasás por las categorías de la CADDA (Infantiles, Menores, Cadetes, Juveniles y Mayores), el campeonato provincial de tu federación, el nacional de tu categoría, y si llegás, el Sudamericano, los Panamericanos, el Mundial y los Juegos Olímpicos. Cada dos años vas a dudar si seguir. En las carreras nadás tocando la pantalla o el mouse.</p><label>Tu nombre<input id="nm" maxlength="14" value="Nadador"></label><label>Tu provincia<select id="pv">'+o+'</select></label><button class="go" onclick="begin()">Empezar a los 10 años</button></div>'}
-function begin(){var v=document.getElementById("pv").value.split("|"),b=RB[v[0]];
-P={n:document.getElementById("nm").value||"Nadador",prov:v[1],age:10,st:{en:75,ela:50,des:50,fue:50,rap:50,res:50,con:50},aw:[],m:0,sel:false,lr:0,beca:false};
-for(var k in b[0])P.st[k]+=b[0][k];
-bars();app.innerHTML='<div class="box"><h1>'+P.prov+'</h1><p>'+b[1]+'.</p><button class="go" onclick="season()">Primera temporada</button></div>'}
+function bars(){if(!P)return;hud.style.display="";var s=P.st,o=ovr(),cls=(P.pm!==undefined&&o!=P.pm)?" bump":"";P.pm=o;
+var h='<div class="box"><div class="hh"><div class="mdb'+cls+'"><small>MEDIA</small><b>'+o+'</b></div><div class="hi"><div class="day">'+P.n+' · '+P.city+'</div><div class="day">'+P.age+' años · '+cat(P.age)+'</div><div class="r en big2"><span>Energía</span><div class="t"><i style="width:'+s.en+'%"></i></div><b>'+s.en+'</b></div></div></div><div class="sg">';
+K.forEach(function(k){h+='<div class="sc"><span>'+N[k]+'</span><b>'+s[k]+'</b><div class="t"><i style="width:'+s[k]+'%"></i></div></div>'});hud.innerHTML=h+'</div></div>'}
+var CT={};"Buenos Aires:Mar del Plata,Bahía Blanca,La Plata,Tandil,Necochea,Olavarría,Quilmes,Lomas de Zamora,Lanús,Avellaneda,Morón,San Isidro,Vicente López,Tigre,Pilar,Zárate,Campana,Junín,Pergamino,Azul,Miramar,Pinamar,Villa Gesell,San Nicolás,Luján,Chivilcoy,Trenque Lauquen,Chascomús,Villa Ballester,Baradero,Ramos Mejía,Banfield,Berazategui,Escobar,Mercedes,San Pedro,Bragado,Nueve de Julio,Tres Arroyos,Coronel Suárez;Ciudad de Buenos Aires:Palermo,Belgrano,Caballito,Núñez,Recoleta,Villa Urquiza,Flores,Almagro,Boedo,Barracas,Saavedra,Villa Devoto,San Telmo,Colegiales,Liniers,Mataderos,Parque Patricios,Villa Crespo;Córdoba:Córdoba,Río Cuarto,Villa María,Villa Carlos Paz,San Francisco,Alta Gracia,Río Tercero,Jesús María,Bell Ville,Cosquín;Santa Fe:Rosario,Santa Fe,Rafaela,Venado Tuerto,Reconquista,Villa Constitución,Esperanza,Casilda,San Lorenzo,Sunchales;Entre Ríos:Paraná,Concordia,Gualeguaychú,Concepción del Uruguay,Gualeguay,Victoria,Chajarí,Colón;La Pampa:Santa Rosa,General Pico,Toay,Realicó,Eduardo Castex;Mendoza:Mendoza,San Rafael,Godoy Cruz,Maipú,Luján de Cuyo,Guaymallén,San Martín,Tunuyán;San Juan:San Juan,Rawson,Rivadavia,Chimbas,Pocito,Caucete;San Luis:San Luis,Villa Mercedes,Merlo,La Punta;La Rioja:La Rioja,Chilecito,Aimogasta,Chamical;Salta:Salta,Tartagal,Orán,Metán,Cafayate;Jujuy:San Salvador de Jujuy,Palpalá,San Pedro,Libertador General San Martín,Humahuaca;Tucumán:San Miguel de Tucumán,Concepción,Yerba Buena,Tafí Viejo,Banda del Río Salí;Catamarca:San Fernando del Valle de Catamarca,Andalgalá,Belén,Tinogasta;Santiago del Estero:Santiago del Estero,La Banda,Termas de Río Hondo,Frías;Corrientes:Corrientes,Goya,Paso de los Libres,Curuzú Cuatiá,Esquina;Misiones:Posadas,Oberá,Eldorado,Puerto Iguazú,Apóstoles;Chaco:Resistencia,Sáenz Peña,Barranqueras,Villa Ángela;Formosa:Formosa,Clorinda,Pirané;Neuquén:Neuquén,Cutral Có,Plottier,San Martín de los Andes,Zapala;Río Negro:Bariloche,Cipolletti,Viedma,General Roca,Allen;Chubut:Trelew,Comodoro Rivadavia,Puerto Madryn,Esquel,Rawson;Santa Cruz:Río Gallegos,Caleta Olivia,El Calafate,Puerto Deseado;Tierra del Fuego:Ushuaia,Río Grande,Tolhuin".split(";").forEach(function(x){var a=x.split(":");CT[a[0]]=a[1].split(",")});
+var CFG={c:{s:16,ns:4,b:10},m:{s:14,ns:5,b:5},l:{s:12,ns:7,b:0}},SQ={c:["ev","mini","prov"],m:["ev","mini","mor","prov"],l:["ev","vis","mini","mor","prov"]},MD="m";
+function selMode(m){MD=m;["c","m","l"].forEach(function(k){document.getElementById("t"+k).className="tc"+(k==m?" on":"")})}
+function il(a){for(var k=a;k<a+P.step;k++)if(INT[k])return INT[k]}
+function clubs(c){return["Club Atlético "+c,"Náutico "+c,"Gimnasia y Esgrima de "+c,"Club Municipal "+c,"Regatas "+c,"Club Social y Deportivo "+c,"Sociedad Sportiva "+c,"Unión Deportiva "+c,"Club Universitario de "+c,"Rowing Club "+c,"Yacht Club "+c,"Club Ferrocarril "+c,"Centro Deportivo "+c,"Club Alianza "+c]}
+function reg(p){for(var r in RG)if(RG[r].indexOf(p)>=0)return r}
+function ovr(){var t=0;K.forEach(function(k){t+=P.st[k]});return Math.round(t/K.length)}
+function fillC(){var p=document.getElementById("pv").value,o="";CT[p].forEach(function(c){o+="<option>"+c+"</option>"});document.getElementById("ct").innerHTML=o;fillK()}
+function fillK(){var c=document.getElementById("ct").value,o="";clubs(c).forEach(function(k){o+="<option>"+k+"</option>"});document.getElementById("kb").innerHTML=o}
+function setTheme(t){var r=document.documentElement;if(t=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t)}
+function menu(){var m=document.getElementById("mp");if(m.style.display=="block"){m.style.display="none";return}
+m.innerHTML='<div class="day">Menú</div><p class="m" style="margin:6px 0">Apariencia</p><div class="two" style="gap:8px"><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;light&quot;)">☀️ Claro</button><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;dark&quot;)">🌙 Oscuro</button><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;auto&quot;)">🔄 Auto</button></div>'+(P?'<p class="m">Club: <b>'+P.club+'</b> ('+P.city+', '+P.prov+')<br>Media actual: <b>'+ovr()+'</b> · Medallas: <b>'+P.m+'</b></p>':"")+'<button class="opt" onclick="setup();menu()">🔁 Reiniciar carrera</button><button class="go" onclick="menu()">Cerrar</button>';m.style.display="block"}
+function setup(){P=null;hud.innerHTML="";var o="";for(var r in RG)RG[r].forEach(function(p){o+='<option>'+p+'</option>'});
+app.innerHTML='<div class="box"><h1>🏊 Armá tu nadador</h1><p class="m">Elegí tu nombre, tu provincia, tu ciudad o barrio y tu club. Después elegís cuánto querés jugar.</p><label>Tu nombre<input id="nm" maxlength="14" value="Nadador"></label><label>Provincia<select id="pv" onchange="fillC()">'+o+'</select></label><label>Ciudad o barrio<select id="ct" onchange="fillK()"></select></label><label>Club<select id="kb"></select></label><button class="go" onclick="conf()">Confirmar</button></div>';fillC()}
+function conf(){window.PF={n:document.getElementById("nm").value||"Nadador",p:document.getElementById("pv").value,c:document.getElementById("ct").value,k:document.getElementById("kb").value};
+app.innerHTML='<div class="box"><div class="day">'+PF.n+' · '+PF.k+' · '+PF.c+', '+PF.p+'</div><h1>⏱ Elegí cuánto querés jugar</h1><div class="tcs"><button class="tc" onclick="begin(&quot;c&quot;)"><b>⚡ Rápida</b><span>2 a 5 minutos</span><small>4 temporadas</small></button><button class="tc" onclick="begin(&quot;m&quot;)"><b>🏊 Normal</b><span>5 a 10 minutos</span><small>5 temporadas</small></button><button class="tc" onclick="begin(&quot;l&quot;)"><b>🏆 Completa</b><span>10 a 15 minutos</span><small>7 temporadas</small></button></div><p class="m">Cada temporada pasan varios años de tu carrera: categorías de la CADDA, provincial, nacional y, si te llama la Selección, Sudamericano, Panamericanos, Mundial y Juegos Olímpicos. Los tiempos son aproximados.</p><button class="opt" onclick="setup()">← Cambiar mis datos</button></div>'}
+function begin(md){var g=CFG[md],p=PF.p,b=RB[reg(p)];
+P={n:PF.n,prov:p,city:PF.c,club:PF.k,mode:md,idx:0,ns:g.ns,step:3,age:g.s,start:g.s,end:g.s+3*g.ns-1,st:{en:75,ela:50+g.b,des:50+g.b,fue:50+g.b,rap:50+g.b,res:50+g.b,con:50+g.b,fa:10},spn:0,aw:[],al:[],ac:[],m:0,g:0,s2:0,b:0,t:0,sp:0,ps:0,ws:0,np:0,rj:0,mk:0,lp:0,sel:false,lr:0,beca:false,u:{}};
+for(var k in b[0])P.st[k]=cl(P.st[k]+b[0][k]);
+var rc=pk(Object.keys(CT),1)[0],rt=pk(CT[rc],1)[0];P.rv={n:pk(RVN,1)[0],k:pk(clubs(rt),1)[0],c:rt,p:rc,m:ovr()+8,md:1,sn:1,w:0,l:0};
+bars();app.innerHTML='<div class="box"><h1>'+P.club+'</h1><p>'+P.city+', '+P.prov+'. '+b[1]+'.</p><div class="news"><div class="day">📰 Prensa</div><div class="hl">Aparece un rival: '+P.rv.n+' ('+P.rv.k+', '+P.rv.c+'). Ya tiene más media y más medallas que vos.</div></div><button class="go" onclick="season()">Primera temporada</button></div>'}
 function trans(cb){app.innerHTML='<div class="box"><p class="q">⏳ '+pk(TR,1)[0]+'</p><div class="pbar"><i id="pb"></i></div></div>';
 setTimeout(function(){var e=document.getElementById("pb");if(e)e.style.width="100%"},40);timer=setTimeout(cb,1500)}
-function season(){var a=P.age;P.st.en=75;if(a>10)K.forEach(function(k){if(k!="con")P.st[k]=cl(P.st[k]+2)});
-S={i:-1,seq:["ev","trivia","ev","vis","mor","prov"],pool:pk(T,2)};bars();
+function season(){var a=P.age,sn={},m0=ovr();K.forEach(function(k){sn[k]=P.st[k]});P.st.en=Math.min(100,75+3*(P.spn||0));if(P.idx)K.forEach(function(k){if(k!="con")P.st[k]=cl(P.st[k]+P.step*2)});
+S={i:-1,seq:SQ[P.mode].slice(),mb:0,pool:[],res:[],ach:[],na:[],m0:m0,s0:sn};if(P.idx%2&&P.mode!="c")S.seq.splice(1,0,"trivia");if(P.idx%2==1&&P.mode!="c")S.seq.unshift("trf");if(P.mode!="c"||P.idx%2)S.seq.splice(S.seq.indexOf("mini"),0,"press");S.pool.push(nw(evp(),"e"));
+if(P.idx){var R=P.rv;R.m+=P.step*2+Math.round(Math.random()*4-1)+(ovr()>R.m+3?2:0);R.md+=Math.round(Math.random()*2+(R.m>ovr()?1:0));if(P.idx%2==0)R.sn++}
+bars();
 var cal="Provincial de "+P.prov+(a>=10?", "+NAT[cat(a)]:"");
-app.innerHTML='<div class="box"><div class="day">Temporada · '+a+' años</div><h1>Categoría '+cat(a)+'</h1><p>Esta temporada apuntás al <b>Provincial</b> y, si clasificás entre los 4 primeros, al <b>'+NAT[cat(a)]+'</b>.'+(INT[a]&&P.sel?' Como estás en la Selección, también te espera el <b>'+INT[a]+'</b>.':'')+'</p><button class="go" onclick="nxt()">Seguir</button></div>'}
+app.innerHTML='<div class="box"><div class="day">Temporada · '+a+' años</div><h1>Categoría '+cat(a)+'</h1><p>Esta temporada apuntás al <b>Provincial</b> y, si clasificás entre los 4 primeros, al <b>'+NAT[cat(a)]+'</b>.'+(il(a)&&P.sel?' Como estás en la Selección, también te espera el <b>'+il(a)+'</b>.':'')+'</p><button class="go" onclick="nxt()">Seguir</button></div>'}
 function nxt(){S.i++;if(S.i>=S.seq.length){endSeason();return}trans(step)}
 function step(){var t=S.seq[S.i];
-if(t=="ev")evt(S.pool.shift(),"Entrenamiento");else if(t=="vis")evt(pk(V,1)[0],"Víspera");else if(t=="mor")evt(pk(M,1)[0],"Día de carrera");
-else if(t=="trivia")trivia();else go(t)}
+if(t=="ev")evt(S.pool.shift(),"Entrenamiento");else if(t=="vis")evt(nw(V,"v"),"Víspera");else if(t=="mor")evt(nw(M,"m"),"Día de carrera");else if(t=="mini")mini();
+else if(t=="trivia")trivia();else if(t=="trf")trf();else if(t=="call")callq();else if(t=="press")press();else go(t)}
 function evt(e,l){var h='<div class="box"><div class="day">'+P.age+' años · '+l+'</div><p class="q">'+e[0]+'</p>';
 e[1].forEach(function(o,k){h+='<button class="opt" onclick="pick('+k+')">'+o[0]+chips(o[1])+'</button>'});
 window.CE=e;app.innerHTML=h+'</div>';scrollTo(0,0)}
-function apply(c){var n=0;for(var s in c){P.st[s]=cl(P.st[s]+c[s]);n+=c[s]}bars();return n}
+function apply(c){var n=0;for(var s in c){if(s=="rv")P.rv.m+=c[s];else{P.st[s]=cl(P.st[s]+c[s]);n+=c[s]}}bars();return n}
 function fb(t,c,n){var b=n>=6?"✨ ¡Muy buena decisión!":n<=-6?"😬 Se te complicó":"👍 Decisión pareja";
 app.innerHTML='<div class="box"><p class="m">'+t+'</p><div class="ban">'+b+'</div><div class="pop">'+chips(c)+'</div><button class="go" onclick="nxt()">Seguir</button></div>'}
 function pick(k){var o=window.CE[1][k];fb(o[0],o[1],apply(o[1]))}
-function trivia(){var q=pk(Z,1)[0],h='<div class="box"><div class="day">Charla técnica · pregunta de reglamento</div><p class="q">'+q[0]+'</p>';
-q[1].forEach(function(o,k){h+='<button class="opt" onclick="ans('+(k==q[2]?1:0)+')">'+o+'</button>'});app.innerHTML=h+'</div>'}
+function trivia(){var q=nw(Z,"z"),o=pk(q[1].map(function(t,k){return{t:t,ok:k==q[2]}}),q[1].length),h='<div class="box"><div class="day">Charla técnica · pregunta de reglamento</div><p class="q">'+q[0]+'</p>';
+o.forEach(function(x){h+='<button class="opt" onclick="ans('+(x.ok?1:0)+')">'+x.t+'</button>'});app.innerHTML=h+'</div>'}
 function ans(ok){var c=ok?{con:5,des:2}:{con:-3};var n=apply(c);fb(ok?"¡Respuesta correcta!":"Respuesta incorrecta. Aprendés para la próxima.",c,ok?8:-6)}
-function addIntl(){var a=P.age;if(P.sel&&INT[a]&&S.seq.indexOf("intl")<0)S.seq.push("vis","mor","intl")}
-function go(kind){var a=P.age,lv=30+(a-10)*2.4,nm,L;
+function addIntl(){var a=P.age;if(P.sel&&il(a)&&S.seq.indexOf("intl")<0)S.seq.push("vis","mor","intl")}
+function go(kind){var a=P.age,lv=34+(a-10)*2.04,nm,L;
 if(kind=="prov"){nm="Provincial de Natación ("+P.prov+")";L=lv}
-else if(kind=="nat"){nm=NAT[cat(a)];L=lv+7}else{nm=INT[a];L=lv+16}
-race(nm,L,function(p,rv){P.lr=p;var med=p==1?"🥇":p==2?"🥈":p==3?"🥉":"";
-if(p<=3){P.m++;P.aw.push(med+" "+nm+" ("+a+" años)")}
+else if(kind=="nat"){nm=NAT[cat(a)];L=lv+7}else{nm=il(a);L=lv+16}
+race(nm,L,function(p,rv,ti){bars();P.lr=p;var med=p==1?"🥇":p==2?"🥈":p==3?"🥉":"";
+if(p<=3){P.m++;P.aw.push(med+" "+nm+" ("+a+" años)")}rec(p,kind,nm,ti);
 if(kind=="prov"){if(p<=4)S.seq.push("mor","nat");else addIntl()}
 if(kind=="nat"){if(p<=3&&a>=16&&!P.beca){P.beca=true;P.aw.push("💰 Beca ENARD (a los "+a+")")}
-if(cat(a)=="Mayores"&&p<=3&&!P.sel){P.sel=true;P.aw.push("🇦🇷 Convocatoria a la Selección Argentina ("+a+" años)")}addIntl()}
+if(p<=3)P.np++;if(P.np>=2&&!P.sel&&a>=15&&P.rj<3&&S.seq.indexOf("call")<0)S.seq.push("call");else addIntl()}
 var b=p==1?"🏆 ¡PRIMERO!":p<=3?"¡Subiste al podio!":p<=4?"Clasificaste por poco":p<=8?"Terminaste "+p+"º":"";
-var h='<div class="box"><div class="day">'+nm+'</div><div class="ban">'+b+' '+med+'</div><p style="text-align:center">Posición final: <b>'+p+'º</b></p>';
-rv.forEach(function(x,k){h+='<div class="row'+(x.me?' me':'')+'"><span>'+(k+1)+'. '+x.n+'</span></div>'});
+var h='<div class="box"><div class="day">'+nm+'</div><div class="ban">'+b+' '+med+'</div><p style="text-align:center">Posición final: <b>'+p+'º</b></p>'+ti+riv(p,rv,nm)+achH();
+rv.forEach(function(x,k){h+='<div class="row'+(x.me?' me':'')+'"><span>'+(k+1)+'. '+(x.rv?"⚔️ ":"")+x.n+'</span></div>'});
 if(kind=="prov"&&p>4)h+='<p class="m">No clasificaste al nacional. Seguís entrenando para el año que viene.</p>';
 app.innerHTML=h+'<button class="go" onclick="nxt()">Seguir</button></div>';scrollTo(0,0)})}
-function race(nm,L,cb){var s=P.st,sk=(s.ela+s.des+s.fue+s.rap+s.res)/5,m=.6+.4*s.en/100,me=sk*m+(s.con-50)/5;
-var all=pk(RN,7).map(function(n){return{n:n,x:0,sp:(L+Math.random()*18)/100*.55+.2}});
+function mh(t,d){return'<div class="box"><div class="day">Minijuego</div><p class="q">'+t+'</p><p class="m">'+d+'</p>'}
+function mend(sc,t){app.onclick=null;S.mb=sc-.5;var c=sc>=.7?{rap:2,con:5}:sc>=.4?{con:1}:{con:-4};var n=apply(c);
+fb(t+" Rendimiento: "+Math.round(sc*100)+"%. "+(sc>=.7?"Llegás afilado a la carrera.":sc<.4?"Te vas a sentir torpe en el agua.":"Quedaste parejo."),c,sc>=.7?8:sc>=.4?0:-6)}
+function mini(){[mg1,mg2,mg3,mg4][Math.floor(Math.random()*4)]()}
+function mg1(){var x=0,d=1,n=0,hit=0,sp=1.5+P.age*.05,zc,zw=Math.max(10,20-(P.age-10)/2);
+function nz(){zc=15+Math.random()*70;var z=document.getElementById("zn");z.style.left=zc-zw/2+"%";z.style.width=zw+"%"}
+app.innerHTML=mh("Timing de brazada","Tocá cuando la marca pase por la zona verde. 5 intentos.")+'<div class="mb"><div id="zn" class="zn"></div><i id="mk"></i></div><p class="q" id="mi">Intento 1 de 5</p><button class="tap" id="mt">¡AHORA!</button></div>';nz();
+var iv=setInterval(function(){x+=d*sp;if(x>100||x<0){d=-d;x=Math.max(0,Math.min(100,x))}var e=document.getElementById("mk");if(e)e.style.left=x+"%"},16);
+document.getElementById("mt").addEventListener("pointerdown",function(){if(Math.abs(x-zc)<=zw/2)hit++;n++;if(n>=5){clearInterval(iv);mend(hit/5,"Timing de brazada.");return}document.getElementById("mi").textContent="Intento "+(n+1)+" de 5 · aciertos: "+hit;nz()})}
+function mg2(){var E=["🦋","🔙","🐸","🏊"],L=4+(P.age>16?2:P.age>12?1:0),sq=[],i;for(i=0;i<L;i++)sq.push(Math.floor(Math.random()*4));
+app.innerHTML=mh("Memoria de estilos","Memorizá el orden. 🦋 mariposa, 🔙 espalda, 🐸 pecho, 🏊 libre.")+'<div class="big" id="sh">'+sq.map(function(k){return E[k]}).join(" ")+'</div><div id="in"></div></div>';
+setTimeout(function(){var ok=0,j=0,h="";document.getElementById("sh").textContent="¿Cuál era el orden?";
+E.forEach(function(e,k){h+='<button class="opt" style="display:inline-block;width:23%;margin-right:1.5%;text-align:center" data-k="'+k+'">'+e+'</button>'});
+var d=document.getElementById("in");d.innerHTML=h;
+d.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;if(+k==sq[j])ok++;j++;document.getElementById("sh").textContent=j+" / "+L;if(j>=L)mend(ok/L,"Memoria de estilos.")}},1800+L*450)}
+function mg3(){var n=0,hit=0,g=0,tr=0,cur=null,i,h="";for(i=0;i<6;i++)h+='<button class="cell" id="c'+i+'"></button>';
+app.innerHTML=mh("Reflejos en la pileta","Tocá los 🟢 antes de que desaparezcan y no toques los 🔴. 12 rondas.")+'<div class="grid">'+h+'</div><p class="q" id="mi">Ronda 1</p></div>';
+function rd(){if(cur){var e=document.getElementById("c"+cur.i);if(e)e.textContent=""}
+if(n>=12){mend(Math.max(0,Math.min(1,(hit-tr)/Math.max(1,g))),"Reflejos en la pileta.");return}
+cur={i:Math.floor(Math.random()*6),ok:Math.random()>.25,done:0};if(cur.ok)g++;n++;document.getElementById("mi").textContent="Ronda "+n;document.getElementById("c"+cur.i).textContent=cur.ok?"🟢":"🔴";setTimeout(rd,Math.max(480,950-P.age*12))}
+for(i=0;i<6;i++)(function(i){document.getElementById("c"+i).addEventListener("pointerdown",function(){if(!cur||cur.done||cur.i!=i)return;cur.done=1;if(cur.ok)hit++;else tr++;this.textContent="✔"})})(i);rd()}
+function mg4(){var qs=pk(MQ,3),j=0,ok=0,tm,left;
+function q(){clearInterval(tm);if(j>=3){mend(ok/3,"Cuentas de entrenador.");return}var o=qs[j],op=pk(o[1].map(function(t,k){return{t:t,k:k}}),3);left=8;
+app.innerHTML=mh("Cuentas de entrenador","Respondé rápido, tenés 8 segundos por pregunta.")+'<div class="big" id="cd">8</div><p class="q">'+o[0]+'</p>'+op.map(function(x){return'<button class="opt" data-k="'+x.k+'">'+x.t+'</button>'}).join("")+'</div>';
+tm=setInterval(function(){left--;var e=document.getElementById("cd");if(e)e.textContent=left;if(left<=0){j++;q()}},1000);
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;if(+k==o[2])ok++;j++;q()}}
+q()}
+function race(nm,L,cb){hud.style.display="none";var s=P.st,sk=(s.ela+s.des+s.fue+s.rap+s.res)/5,m=.6+.4*s.en/100,me=sk*m+(s.con-50)/5+(S.mb||0)*8;S.mb=0;
+var all=pk(RN,6).map(function(n){return{n:n,x:0,sp:(L+Math.random()*18)/100*.55+.2}});all.push({n:P.rv.n,rv:1,x:0,sp:(L+9+(P.rv.m-ovr())*.6+Math.random()*6)/100*.55+.2});
 var mo={n:P.n,me:1,x:0,sp:me/100*.55+.2};all.push(mo);all=pk(all,8);
-var h='<div class="box"><div class="day">'+nm+'</div><div id="msg" class="q">Preparados…</div>';
-all.forEach(function(o,k){h+='<div class="ln'+(o.me?' mine':'')+'"><span class="nm">'+o.n+'</span><div class="tr"><b id="s'+k+'" style="left:0">🏊</b></div></div>'});
-app.innerHTML=h+'<button id="tap" class="tap">💦 ¡TOCÁ RÁPIDO!</button><p class="m">Esperá la señal para salir. Después tocá lo más rápido que puedas con el mouse, el dedo o la barra espaciadora. Con poca energía rendís menos.</p></div>';
-var on=false,boost=0,tk=0,fsv=0,rx=0,t0=0,cap=.12*(.6+.4*s.en/100);
+var mark=Math.round(100/((L+9)/100*.55+.2));
+var h='<div class="box"><div class="day">'+nm+'</div><div class="big" id="clk">0.00</div><p class="m" style="text-align:center;margin:0">Marca a superar: '+(mark*.14).toFixed(2)+' s</p><div class="cdn sm" id="cdn">Preparados…</div><div id="msg" class="q" style="text-align:center">¡Atención!</div>';
+all.forEach(function(o,k){h+='<div class="ln'+(o.me?' mine':o.rv?' rvl':'')+'"><span class="nm">'+(o.rv?"⚔️":"")+o.n.split(" ")[0]+'</span><div class="tr"><b id="s'+k+'" style="left:0">🏊</b></div></div>'});
+app.innerHTML=h+'<p class="m" style="margin:10px 0 2px">Aire</p><div class="t" style="height:12px"><i id="stm" style="width:100%"></i></div><p class="m">Tenés que nadar sin parar: alterná <b>A</b> (izquierda) y <b>D</b> (derecha) todo el tiempo, o te quedás casi quieto. Tocá <b>ESPACIO</b> seguido para respirar, porque el aire baja solo y gastás más con cada brazada. Sin aire te frenás, y si respirás de más te mareás. En celular, usá los botones grandes. Cuando aparezca VIRAJE, tocá ESPACIO a tiempo.</p></div><div class="ctl"><div class="two"><button class="tap pad" id="bl"><small>A</small>🖐️ IZQ</button><button class="tap pad" id="br"><small>D</small>DER 🖐️</button></div><button class="tap" id="ba" style="height:78px;background:var(--gold)"><small>ESPACIO</small>🫁 RESPIRAR</button></div>';
+var on=0,boost=0,tk=0,fsv=0,rx=0,t0=0,last="",st=100,pr=0,nb=1e9,turned=0,cap=.13*(.6+.4*s.en/100);
+function cd(t){var e=document.getElementById("cdn");if(e){e.className="cdn";void e.offsetWidth;e.className="cdn pop2";e.textContent=t}}
 function say(t){var e=document.getElementById("msg");if(e)e.textContent=t}
-function tp(e){if(e&&e.preventDefault)e.preventDefault();if(!on){if(!fsv&&t0==0){fsv=1;mo.x-=3;say("¡Salida en falso! Perdés metros")}return}
-if(!rx){rx=Date.now()-t0;if(rx<350){mo.x+=3;say("¡Gran reacción!")}else if(rx<600)mo.x+=1.5}
-boost=Math.min(cap*(mo.x>80?1.5:1),boost+.03)}
-function key(e){if(e.code=="Space")tp(e)}
-document.getElementById("tap").addEventListener("pointerdown",tp);document.addEventListener("keydown",key);
-setTimeout(function(){on=true;t0=Date.now();say("¡YA! ¡NADÁ!")},1300+Math.random()*1600);
-var iv=setInterval(function(){if(!on)return;tk++;boost=Math.max(0,boost-.008);
-all.forEach(function(o,k){o.x+=o.me?o.sp+boost:o.sp*(1+(Math.random()-.5)*.1);var e=document.getElementById("s"+k);if(e)e.style.left=Math.max(0,Math.min(100,o.x))*.92+"%"});
-if(tk%8==0&&mo.x<100){var r=all.slice().sort(function(a,b){return b.x-a.x}).indexOf(mo);say(mo.x>80?"¡SPRINT! Vas "+(r+1)+"º":r==0?"¡Vas primero! 🔥":"Vas "+(r+1)+"º")}
+function lab(t,c){var e=document.getElementById("ba");if(e){e.innerHTML="<small>ESPACIO</small>"+t;e.style.background=c}}
+function early(){if(!on){if(!fsv){fsv=1;mo.x-=3;say("¡Salida en falso! Perdés metros")}return 1}return 0}
+function side(d){if(early())return;if(!rx){rx=Date.now()-t0;if(rx<350){mo.x+=3;say("¡Gran reacción!")}else if(rx<600)mo.x+=1.5}
+if(d==last){boost=Math.max(0,boost-.02);st=Math.max(0,st-2);say("¡Alterná los brazos!");return}
+last=d;if(st<=0)return;st=Math.max(0,st-.6);boost=Math.min(cap*(st<30?.5:1)*(mo.x>80?1.5:1),boost+.026)}
+function act(){if(early())return;if(pr&&pr.t=="t"){mo.x+=2.5;turned=1;pr=0;lab("🫁 RESPIRAR","var(--gold)");say("¡Viraje perfecto!");return}
+if(st>92){boost*=.8;say("¡Demasiado aire! Respirá menos seguido");return}st=Math.min(100,st+8)}
+function key(e){if(e.repeat)return;if(e.code=="KeyA"||e.code=="ArrowLeft")side("l");else if(e.code=="KeyD"||e.code=="ArrowRight")side("r");else if(e.code=="Space"){e.preventDefault();act()}}
+function bind(id,f){var b=document.getElementById(id);b.addEventListener("pointerdown",function(e){e.preventDefault();f()});b.addEventListener("contextmenu",function(e){e.preventDefault()})}
+bind("bl",function(){side("l")});bind("br",function(){side("r")});bind("ba",act);document.addEventListener("keydown",key);
+setTimeout(function(){cd("3")},300);setTimeout(function(){cd("2")},1100);setTimeout(function(){cd("1")},1900);
+setTimeout(function(){on=1;t0=Date.now();cd("¡YA!");say("¡Alterná A y D sin parar!")},2700+Math.random()*700);
+var iv=setInterval(function(){if(!on)return;tk++;boost=Math.max(0,boost-.011);st=Math.max(0,st-.5);if(st<=0)boost=0;
+if(!pr&&tk>=nb){pr={t:"b",u:tk+14};nb=tk+44;lab("🫁 ¡RESPIRÁ!","var(--bad)");say("¡RESPIRÁ!")}
+else if(!pr&&!turned&&mo.x>=50){pr={t:"t",u:tk+12};lab("🔄 ¡VIRAJE!","var(--bad)");say("¡VIRAJE!")}
+else if(pr&&tk>pr.u){if(pr.t=="b"){boost*=.4;st=Math.max(0,st-15);say("Te quedaste sin aire")}else{mo.x-=3;turned=1;say("Viraje flojo")}pr=0;lab("🫁 RESPIRAR","var(--gold)")}
+all.forEach(function(o,k){o.x+=o.me?o.sp*(.5+.5*Math.min(1,boost/(cap*.7)))*(st<=0?.55:1)+boost:o.sp*(1+(Math.random()-.5)*.1);var e=document.getElementById("s"+k);if(e)e.style.left=Math.max(0,Math.min(100,o.x))*.92+"%"});
+var c=document.getElementById("clk");if(c){c.textContent=(tk*.14).toFixed(2);c.style.color=tk>mark?"var(--bad)":"var(--fg)"}
+var b=document.getElementById("stm");if(b){b.style.width=st+"%";b.style.background=st<30?"var(--bad)":st>92?"var(--gold)":"var(--good)"}var c2=document.getElementById("cdn");if(c2&&mo.x>15){c2.className="cdn sm";c2.textContent="🏁 faltan "+Math.max(0,Math.ceil((100-mo.x)/2))+" m"}
+if(tk%8==0&&mo.x<100&&!pr){var r=all.slice().sort(function(a,b){return b.x-a.x}).indexOf(mo);say(mo.x>80?"¡SPRINT! Vas "+(r+1)+"º":r==0?"¡Vas primero! 🔥":"Vas "+(r+1)+"º")}
 if(mo.x>=100){clearInterval(iv);document.removeEventListener("keydown",key);
-all.forEach(function(o){o.t=o.me?tk:tk+Math.max(0,100-o.x)/o.sp});all.sort(function(a,b){return a.t-b.t});cb(all.indexOf(mo)+1,all)}},80)}
-function endSeason(){P.age++;if(P.age>=31){fin("Te retirás a los 30 años");return}
-if(P.age%2==0){quit();return}trans(season)}
+all.forEach(function(o){o.t=o.me?tk:tk+Math.max(0,100-o.x)/o.sp});all.sort(function(a,b){return a.t-b.t});
+var ok=tk<=mark,ti='<p style="text-align:center">⏱ Tu tiempo: <b>'+(tk*.14).toFixed(2)+' s</b> '+(ok?'· ✅ ¡Hiciste marca!':'· no alcanzaste la marca ('+(mark*.14).toFixed(2)+' s)')+'</p>';if(ok)apply({con:4});
+cb(all.indexOf(mo)+1,all,ti)}},80)}
+function ach(id,t){if(P.ac.indexOf(id)<0){P.ac.push(id);P.al.push(t);S.na.push(t);S.ach.push(t)}}
+function achH(){return S.na.map(function(t){return'<div class="ban" style="font-size:16px">🏅 ¡Logro! '+t+'</div>'}).join("")}
+function rec(p,kind,nm,ti){S.na=[];P.st.fa=cl(P.st.fa+(p==1?9:p<=3?5:p<=6?0:-3));if(P.st.fa>=30&&P.spn<1){P.spn=1;ach("sp1","Primer sponsor 💼")}if(P.st.fa>=60&&P.spn<2){P.spn=2;ach("sp2","Segundo sponsor 💼💼")}if(P.st.fa>=90&&P.spn<3){P.spn=3;ach("sp3","Figura publicitaria 💼💼💼")}P.t++;P.sp+=p;S.res.push({nm:nm,p:p});
+if(p==1){P.g++;P.ws++}else P.ws=0;if(p==2)P.s2++;if(p==3)P.b++;if(p<=3)P.ps++;else P.ps=0;
+if(p==1)ach("g1","Primera victoria");if(p<=3)ach("p1","Primer podio");
+if(P.ps>=3)ach("ps3","3 podios seguidos 🔥");if(P.ps>=5)ach("ps5","5 podios seguidos 🔥🔥");if(P.ps>=10)ach("ps10","10 podios seguidos 🔥🔥🔥");
+if(P.ws>=2)ach("w2","2 victorias seguidas ⚡");if(P.ws>=4)ach("w4","4 victorias seguidas ⚡⚡");if(P.g>=10)ach("g10","10 victorias en tu carrera 👑");
+if(kind=="nat"&&p<=3)ach("n1","Medallista nacional 🇦🇷");if(kind=="nat"&&p==1)ach("n2","Campeón nacional 🏆");
+if(kind=="intl"){ach("i1","Debut internacional 🌎");if(p<=3)ach("i2","Medallista internacional 🌍");if(p<=3&&nm=="Juegos Olímpicos")ach("o1","Medallista olímpico 🥇")}
+if(ti.indexOf("Hiciste marca")>=0){P.mk++;if(P.mk>=5)ach("mk5","Hiciste marca 5 veces ⏱")}
+if(P.lp>5&&p<=3)ach("cb","Volviste de una mala racha 💪");P.lp=p}
+function trf(){var ps=Object.keys(CT),pv,ci;do{pv=pk(ps,1)[0];ci=pk(CT[pv],1)[0]}while(ci==P.city);var kb=clubs(ci)[Math.floor(Math.random()*14)];window.TF={pv:pv,ci:ci,kb:kb};
+app.innerHTML='<div class="box"><div class="day">'+P.age+' años · Oferta de club</div><p class="q">📨 '+kb+' ('+ci+', '+pv+') te ofrece sumarte a su equipo. Tendrías que mudarte.</p><button class="opt" onclick="trfo(1)">Acepto el cambio'+chips({con:-3,en:-8})+'</button><button class="opt" onclick="trfo(0)">Me quedo en '+P.club+chips({con:4})+'</button></div>'}
+function trfo(y){var c;if(y){var t=TF,b=RB[reg(t.pv)][0];c={con:-3,en:-8};for(var k in b)c[k]=(c[k]||0)+Math.round(b[k]/2);P.prov=t.pv;P.city=t.ci;P.club=t.kb;ach("tr","Cambiaste de club y de ciudad ✈️")}else c={con:4};
+var n=apply(c);fb(y?"Te mudaste a "+P.city+" ("+P.prov+"). Ahora competís por "+P.club+".":"Seguís en tu club.",c,n)}
+function callq(){app.innerHTML='<div class="box"><div class="day">'+P.age+' años · ¡Te llaman!</div><p class="q">📞 Te llama un entrenador de la Selección Argentina de la CADDA. Por tus podios nacionales quieren verte en un campus de evaluación. ¿Qué hacés?</p><button class="opt" onclick="callr(1)">Voy al campus a probarme'+chips({en:-14,con:3})+'</button><button class="opt" onclick="callr(0)">Prefiero seguir creciendo en mi club'+chips({con:-2,en:6})+'</button></div>'}
+function callr(y){var c,n;if(!y){P.rj++;c={con:-2,en:6};n=apply(c);fb("Rechazaste la convocatoria. Puede volver a llamarte más adelante.",c,n);return}
+var sc=ovr()+(P.st.con-50)/4+(P.st.en-60)/10+Math.random()*16;
+if(sc>=62){P.sel=true;P.aw.push("🇦🇷 Convocatoria a la Selección Argentina ("+P.age+" años)");ach("sel","Convocado a la Selección Argentina 🇦🇷");c={con:10,en:-14};n=apply(c);addIntl();fb("¡Quedaste en la Selección Argentina!",c,12)}
+else{P.np=0;c={con:-3,en:-14};n=apply(c);fb("No quedaste esta vez. Seguí mejorando y puede que te vuelvan a llamar.",c,n)}}
+function endSeason(){var r=S.res,m=r.filter(function(x){return x.p<=3}).length,o1=ovr(),d=o1-S.m0,gain=0,loss=0,best=null,worst=null;
+var rows="";K.forEach(function(k){var a=S.s0[k],b=P.st[k],dd=b-a;if(dd>0)gain+=dd;if(dd<0)loss+=dd;if(dd>0&&(!best||dd>best[1]))best=[k,dd];if(dd<0&&(!worst||dd<worst[1]))worst=[k,dd];
+rows+='<div class="lr"><span>'+N[k]+'</span><span class="ge">'+a+' → <b>'+b+'</b></span><b class="'+(dd>0?"gu":dd<0?"gd":"ge")+'">'+(dd>0?"▲ +"+dd:dd<0?"▼ "+dd:"■ 0")+'</b></div>'});
+var col=d>0?"gu":d<0?"gd":"ge",tag=d>=8?"¡Gran progreso!":d>0?"Progreso parejo":d==0?"Te mantuviste":"Bajaste de nivel";
+var h='<div class="sum"><div class="day">Balance de la temporada · '+P.age+' años</div><h1>'+(m>=3?"🏆 ¡Temporada de campeón!":m>=1?"🥈 Buena temporada":"😓 Temporada difícil")+'</h1>';
+h+='<div class="mrow"><div class="mcol"><small>MEDIA INICIAL</small><b>'+S.m0+'</b></div><div class="arr">→</div><div class="mcol"><small>MEDIA FINAL</small><b>'+o1+'</b></div></div><div class="dl '+col+'">'+(d>0?"▲ +":d<0?"▼ ":"■ ")+d+' · '+tag+'</div>';
+h+='<p class="day" style="margin:14px 0 4px">Cuentas de tus habilidades</p><div class="ledger">'+rows+'</div>';
+h+='<div class="tot"><span>Ganancias <b class="gu">+'+gain+'</b></span><span>Pérdidas <b class="gd">'+loss+'</b></span><span>Balance <b class="'+col+'">'+(gain+loss>0?"+":"")+(gain+loss)+'</b></span></div>';
+if(best)h+='<p class="m">Tu mejor inversión: <b>'+N[best[0]]+'</b> (+'+best[1]+').</p>';if(worst)h+='<p class="m">Lo que más perdiste: <b>'+N[worst[0]]+'</b> ('+worst[1]+').</p>';
+h+='<p class="day" style="margin:14px 0 4px">Competencias</p>';
+r.forEach(function(x){h+='<div class="row"><span>'+x.nm+'</span><b>'+x.p+'º '+(x.p==1?"🥇":x.p==2?"🥈":x.p==3?"🥉":"")+'</b></div>'});
+if(r.length==1)h+='<p class="m">No clasificaste al nacional esta temporada.</p>';
+h+=vsBox()+news(m,d);h+='<div class="tot"><span>Medallas <b>'+m+'</b></span><span>Racha de podios <b>'+P.ps+'</b></span><span>Media total <b>'+o1+'</b></span></div>';
+app.innerHTML=h+S.ach.map(function(t){return'<div class="ban" style="font-size:16px">🏅 ¡Logro! '+t+'</div>'}).join("")+'<button class="go" onclick="aft()">Seguir</button></div>';scrollTo(0,0)}
+function aft(){P.age+=P.step;P.idx++;if(P.idx>=P.ns){fin("Te retirás a los "+(P.age-1)+" años");return}if(P.idx%2==0){quit();return}trans(season)}
 function quit(){bars();var r=P.lr,t=r&&r>4?"Tu último resultado fue "+r+"º y se siente duro.":"Pasaron dos años de sacrificio.";
 app.innerHTML='<div class="box"><div class="day">'+P.age+' años · Momento de duda</div><p class="q">'+t+' Te preguntás si vale la pena seguir. ¿Qué hacés?</p>'+
 [["Sigo, esto recién empieza",{con:6,res:3},0],["Hablo con mi entrenador y mi familia",{con:8,en:8},0],["Me tomo un mes sin nadar",{en:15,ela:-2,con:2},0],["Dejo la natación",{},1]].map(function(o,k){return'<button class="opt" onclick="q2('+k+')">'+o[0]+(o[2]?'':chips(o[1]))+'</button>'}).join("")+'</div>'}
 function q2(k){if(k==3){fin("Decidiste dejar la natación a los "+P.age+" años");return}
 var c=[{con:6,res:3},{con:8,en:8},{en:15,ela:-2,con:2}][k];var n=apply(c);fb("Seguís adelante.",c,n);S.seq=["x"];S.i=0;
 document.querySelector(".go").setAttribute("onclick","trans(season)")}
-function fin(why){hud.innerHTML="";var t=P.m>=14?"Leyenda del deporte argentino":P.m>=7?"Figura nacional":P.m>=3?"Promesa con trayectoria":"Nadador de club con orgullo";
-var h='<div class="box"><div class="day">Fin de la carrera</div><h1>'+t+'</h1><p>'+why+'. Medallas: <b>'+P.m+'</b>.</p>';
-P.aw.forEach(function(x){h+='<div class="row"><span>'+x+'</span></div>'});if(!P.aw.length)h+='<p class="m">No ganaste medallas, pero seguís siendo parte del club.</p>';
-app.innerHTML=h+'<button class="go" onclick="setup()">Empezar otra carrera</button></div>'}
+function cardTxt(){return"🏊 "+P.n+" · "+P.club+" ("+P.city+", "+P.prov+")\nMedia final: "+ovr()+" · 🥇"+P.g+" 🥈"+P.s2+" 🥉"+P.b+" · Competencias: "+P.t+(P.sel?" · Selección Argentina 🇦🇷":"")+"\nLogros: "+P.al.length}
+function copyC(){try{navigator.clipboard.writeText(cardTxt());document.getElementById("cp").textContent="¡Copiado!"}catch(e){document.getElementById("cp").textContent="No se pudo copiar"}}
+function fin(why){hud.innerHTML="";var o=ovr(),t=P.m>=14?"Leyenda del deporte argentino":P.m>=7?"Figura nacional":P.m>=3?"Promesa con trayectoria":"Nadador de club con orgullo",av=P.t?(P.sp/P.t).toFixed(1):"-";
+var h='<div class="card"><div class="top"><div class="ovrb">'+o+'</div><div><div class="ttl">'+t+'</div><div class="nmc">'+P.n+'</div><div class="ttl">'+P.club+' · '+P.city+'</div></div></div><p style="margin:10px 0 0">'+why+'. Carrera de '+P.start+' a '+Math.min(P.age,P.end)+' años.</p>';
+h+='<div class="cg"><span>🥇 Oros: <b>'+P.g+'</b></span><span>🥈 Platas: <b>'+P.s2+'</b></span><span>🥉 Bronces: <b>'+P.b+'</b></span><span>🏁 Competencias: <b>'+P.t+'</b></span><span>📊 Puesto medio: <b>'+av+'º</b></span><span>🇦🇷 Selección: <b>'+(P.sel?"Sí":"No")+'</b></span>';
+K.forEach(function(k){h+='<span>'+N[k]+': <b>'+P.st[k]+'</b></span>'});h+='</div><div class="lg" style="margin-top:12px">⚔️ Rival: <b>'+P.rv.n+'</b> · historial '+P.rv.w+' a '+P.rv.l+' · Fama '+P.st.fa+' · Sponsors '+(P.spn||0)+'</div>';
+var hi=P.aw.filter(function(x){return/Beca|Selección|Olímpicos|Mundial|Panamericanos|Sudamericano|Absoluto/.test(x)}).slice(-5);
+if(hi.length)h+='<p class="ttl" style="margin-top:14px">Hitos</p>'+hi.map(function(x){return'<div class="lg">'+x+'</div>'}).join("");
+if(P.al.length)h+='<p class="ttl" style="margin-top:14px">Logros ('+P.al.length+')</p>'+P.al.map(function(x){return'<div class="lg">🏅 '+x+'</div>'}).join("");
+app.innerHTML=h+'</div><button class="go" id="cp" onclick="copyC()">Copiar resumen</button> <button class="go" onclick="setup()">Empezar otra carrera</button>';scrollTo(0,0)}
+
 setup();
 </script>
 </body>
