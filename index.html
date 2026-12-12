@@ -2,106 +2,491 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>El Nadador · Wikición</title>
-<meta name="claude:search" content="Sitio de natación argentina con un juego de carrera de nadador y una wikición, una enciclopedia de natación. Tiene artículos con fuentes sobre la CADDA, federaciones, categorías por año de nacimiento, campeonatos nacionales 2026, tiempos básicos, reglas de los estilos y programa olímpico.">
+<title>El Nadador Argentino</title>
+<meta name="claude:search" content="Juego de carrera de natación argentina al estilo El Potrero y El Copero. Elegís tu provincia y vivís 20 años de carrera con categorías CADDA, provinciales, nacionales, Sudamericano, Panamericanos, Mundial y Juegos Olímpicos. Tiene decisiones, preguntas de reglamento y carreras donde tocás la pantalla para nadar.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f9;--card:#fff;--fg:#10222f;--mu:#64808f;--ac:#0b72b5;--go:#b88a1e;--bd:#e1e9ef;--ok:#1a9b5a;--wa:#b7791f;--in:#6b5bd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a25;--card:#10293a;--fg:#e9f2f8;--mu:#8aa9bb;--ac:#41b0f0;--go:#e8c25a;--bd:#1d3b4f;--ok:#4cd08a;--wa:#e8b04a;--in:#a99cff}}
-:root[data-theme="dark"]{--bg:#0a1a25;--card:#10293a;--fg:#e9f2f8;--mu:#8aa9bb;--ac:#41b0f0;--go:#e8c25a;--bd:#1d3b4f;--ok:#4cd08a;--wa:#e8b04a;--in:#a99cff}
+:root{--bg:#eef6fb;--fg:#0b2a3d;--card:#fff;--muted:#5b7a8c;--acc:#0a7bbf;--gold:#c99a2e;--bd:#cfe3ef;--good:#1a9b5a;--bad:#d1453b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07202e;--fg:#e8f4fb;--card:#0d3047;--muted:#8fb3c7;--acc:#3db4f2;--gold:#e8c25a;--bd:#1b4a66;--good:#4cd08a;--bad:#ff7b70}}
+:root[data-theme="dark"]{--bg:#07202e;--fg:#e8f4fb;--card:#0d3047;--muted:#8fb3c7;--acc:#3db4f2;--gold:#e8c25a;--bd:#1b4a66;--good:#4cd08a;--bad:#ff7b70}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--ac)}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-top:calc(10px + env(safe-area-inset-top,0px))}
-.top b{font-size:16px;letter-spacing:-.01em;cursor:pointer}
-.nav{display:flex;gap:6px}.nav a{text-decoration:none;color:var(--fg);font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}
-.nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:28px;letter-spacing:-.02em;margin:6px 0 8px}h2{font-size:20px;letter-spacing:-.01em;margin:26px 0 6px}h3{font-size:16px;margin:18px 0 4px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,34,47,.05)}
-.hero{display:grid;gap:12px}.hero .card{margin:0}
-.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px;margin-top:10px}
-.m{color:var(--mu);font-size:14px}.lab{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}
-input{width:100%;padding:13px 15px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;margin:8px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:600 12px inherit;cursor:pointer}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.it{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:8px 0}.it:hover{border-color:var(--ac)}.it b{display:block}.it span{font-size:13px;color:var(--mu)}
-.bd{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:6px;border:1px solid}
-.bV{color:var(--ok);border-color:var(--ok)}.bP{color:var(--wa);border-color:var(--wa)}.bI{color:var(--in);border-color:var(--in)}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left}th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
-.tw{overflow-x:auto}
-.box{border-left:4px solid var(--wa);background:var(--card);padding:10px 14px;border-radius:8px;margin:14px 0;font-size:14px}
-.src li{font-size:13px;margin:4px 0}
-ul{padding-left:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:14px;-webkit-user-select:none;user-select:none}
+.w{width:100%;max-width:480px}
+h1{font-size:22px;margin:6px 0}
+p{line-height:1.5;margin:8px 0}
+.m{color:var(--muted);font-size:14px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);margin-top:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:10px}
+.opt:hover{border-color:var(--acc)}
+.go{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:600;margin-top:10px}
+.day{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.q{font-size:18px;font-weight:600;margin:6px 0 4px}
+.hud{position:sticky;top:0;background:var(--bg);padding:4px 0 8px;z-index:5}
+.hud .box{margin:0;padding:8px 12px}
+.r{display:grid;grid-template-columns:90px 1fr 26px;align-items:center;gap:8px;font-size:12px;margin-top:3px}
+.r b{text-align:right}
+.t{height:7px;background:var(--bd);border-radius:5px;overflow:hidden}
+.t i{display:block;height:100%;border-radius:5px;transition:width .6s;background:var(--acc)}
+.en i{background:var(--good)}
+.ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.c{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.up{color:var(--good);background:rgba(26,155,90,.14)}
+.dn{color:var(--bad);background:rgba(209,69,59,.14)}
+.pop .c{animation:pop .5s ease-out both}
+.pop .c:nth-child(2){animation-delay:.12s}.pop .c:nth-child(3){animation-delay:.24s}.pop .c:nth-child(4){animation-delay:.36s}
+@keyframes pop{0%{transform:scale(.2) translateY(14px);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.ban{font-size:26px;font-weight:800;text-align:center;margin:6px 0;animation:pop .6s ease-out both}
+.pbar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.4s linear}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.me{font-weight:800;color:var(--gold)}
+.ln{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11px}
+.ln .nm{width:64px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tr{flex:1;height:26px;background:linear-gradient(90deg,#1b8fd1,#59c1f0);border-radius:6px;position:relative;overflow:hidden}
+.mine .tr{outline:2px solid var(--gold)}
+.tr b{position:absolute;top:2px;font-size:17px}
+.tap{width:100%;height:110px;margin-top:12px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-size:20px;font-weight:800;touch-action:manipulation}
+.tap:active{transform:scale(.97)}
+.big{font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.two{display:flex;gap:10px}.two .tap{height:96px;margin-top:10px}
+.mb{position:relative;height:30px;background:var(--bd);border-radius:8px;margin:14px 0}
+.zn{position:absolute;top:0;height:100%;background:var(--good);opacity:.7;border-radius:8px}
+#mk{position:absolute;top:-5px;width:6px;height:40px;background:var(--fg);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cell{height:74px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);font-size:30px;touch-action:manipulation}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 10px}
+.mbtn{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+.ovr{color:var(--gold);font-weight:800}
+.card{background:linear-gradient(160deg,#0a7bbf,#06304a 70%);color:#fff;border:3px solid var(--gold);border-radius:20px;padding:20px;margin-bottom:12px}
+.card .top{justify-content:flex-start;gap:14px;padding:0}
+.ovrb{font-size:56px;font-weight:800;color:#f3d57a;line-height:1}
+.ttl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.nmc{font-size:22px;font-weight:800}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:14px}
+.lg{font-size:13px;margin-top:4px}
+label{display:block;margin-top:10px;font-size:14px}
+button{-webkit-tap-highlight-color:transparent}
+.tap,.cell{touch-action:none;-webkit-touch-callout:none}
+.tap small{display:block;font-size:12px;opacity:.85;letter-spacing:.1em}
+.two .pad{height:130px;font-size:24px}
+.ctl{position:sticky;bottom:6px;background:var(--bg);padding:2px 0 6px;z-index:6}
+.hh{display:flex;gap:14px;align-items:center}
+.mdb{text-align:center;min-width:96px;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:6px 10px}
+.mdb small{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.mdb b{font-size:50px;line-height:1;color:var(--gold)}
+.bump{animation:bump .6s ease-out}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3);box-shadow:0 0 18px var(--gold)}100%{transform:scale(1)}}
+.hi{flex:1}
+.big2{font-size:15px;font-weight:700;grid-template-columns:70px 1fr 34px;margin-top:6px}
+.big2 .t{height:13px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:10px}
+.sc{font-size:13px}.sc span{display:block;color:var(--muted)}.sc b{font-size:21px}
+.sc .t{height:8px;margin-top:3px}
+.tcs{display:grid;gap:10px;margin:10px 0}
+.tc{display:flex;flex-direction:column;text-align:left;background:var(--bg);color:var(--fg);border:2px solid var(--bd);border-radius:14px;padding:14px}
+.tc b{font-size:18px}.tc span{font-size:20px;font-weight:800;color:var(--acc);margin-top:2px}.tc small{color:var(--muted)}
+.tc.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.cdn{font-size:96px;font-weight:900;text-align:center;line-height:1;margin:6px 0;color:var(--acc);min-height:100px}
+.cdn.sm{font-size:30px;min-height:56px;padding-top:12px}
+.cdn.pop2{animation:pop .5s ease-out both}
+.sum{background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:18px;margin-bottom:12px}
+.mrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.mcol{text-align:center;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:8px 14px}
+.mcol small{display:block;font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.mcol b{font-size:56px;line-height:1;color:var(--gold)}
+.arr{font-size:30px;color:var(--muted)}
+.dl{text-align:center;font-size:24px;font-weight:900;margin-top:8px;animation:pop .6s ease-out both}
+.gu{color:var(--good)}.gd{color:var(--bad)}.ge{color:var(--muted)}
+.ledger{border:1px solid var(--bd);border-radius:12px;padding:2px 12px}
+.lr{display:grid;grid-template-columns:1fr auto 80px;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.lr:last-child{border:0}.lr b:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.tot span{text-align:center;flex:1}.tot b{display:block;font-size:22px}
+.news{background:var(--bg);border:2px dashed var(--muted);border-radius:12px;padding:10px 12px;margin:12px 0;font-family:Georgia,"Times New Roman",serif}
+.news .hl{font-weight:700;margin-top:6px;line-height:1.35}
+.news .vs{font-size:13px;color:var(--muted);margin-top:8px;font-family:system-ui,sans-serif}
+.rvl .tr{outline:2px solid var(--bad)}
 </style>
 </head>
 <body>
-<div class="top"><b onclick="location.hash='inicio'">🏊 El Nadador</b><div class="nav"><a id="n1" href="#inicio">Inicio</a><a id="n2" href="#wiki">Wikición</a><a href="https://claude.ai/artifact/7ratsaiQ8dzXiok6jfysRX" target="_blank" rel="noopener">🎮 Jugar</a></div></div>
-<main id="app"></main>
+<div class="w"><div class="top"><b>🏊 El Nadador Argentino</b><button class="mbtn" onclick="menu()">☰ Menú</button></div><div id="mp" class="box" style="display:none"></div><div class="hud" id="hud"></div><div id="app"></div></div>
 <script>
-var GAME="https://claude.ai/artifact/7ratsaiQ8dzXiok6jfysRX",UPD="12 de diciembre de 2026";
-var BD={V:["✅ Verificado en fuente oficial","bV"],P:["🟡 Parcial o en verificación","bP"],I:["🔎 Incluye datos inferidos","bI"]};
-var CAT={Instituciones:1,Competencias:1,Reglas:1,Proyecto:1};
-function U(t,u){return[t,u]}
-var A=[
-{id:"cadda",t:"CADDA",c:"Instituciones",b:"V",s:"Confederación Argentina de Deportes Acuáticos, la entidad que reúne a las federaciones de natación del país.",
-h:"<p>La <b>CADDA</b> (Confederación Argentina de Deportes Acuáticos) nuclea a federaciones y clubes de deportes acuáticos de Argentina. Su sitio organiza las disciplinas en <b>aguas abiertas, clavados, natación, natación artística, polo acuático y masters</b>, y publica rankings, récords, resultados y un calendario.<sup>[1]</sup></p><p>También tiene apartados de antidopaje, prevención de manipulación de competencias y violaciones disciplinarias, y entre sus afiliadas figura el Colegio de Árbitros de Natación (CADDARA).<sup>[1]</sup></p><p>Los campeonatos nacionales se rigen por reglamentos propios de la CADDA y por las reglas de World Aquatics.<sup>[2]</sup></p>",
-f:[U("CADDA · Afiliadas (sitio oficial)","https://cadda.org.ar/afiliadas/"),U("CADDA · Reglamento Campeonato Nacional Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf")],r:["federaciones","categorias"]},
-{id:"federaciones",t:"Federaciones afiliadas a la CADDA",c:"Instituciones",b:"V",s:"Lista de las federaciones de natación que figuran como afiliadas en el sitio de la CADDA.",
-h:"<p>Según la página de afiliadas de la CADDA, estas son las federaciones y asociaciones provinciales o regionales:<sup>[1]</sup></p><div class='tw'><table><tr><th>Sigla</th><th>Nombre</th><th>Ubicación indicada</th></tr><tr><td>FENABA</td><td>Federación de Natación de Buenos Aires</td><td>Ciudad de Buenos Aires</td></tr><tr><td>FENBAS</td><td>Federación de Natación Buenos Aires Sur</td><td>Natatorio Olímpico, Mar del Plata</td></tr><tr><td>FENADO</td><td>Federación de Natación del Oeste</td><td>Ciudadela, Buenos Aires</td></tr><tr><td>FANNBA</td><td>Federación de Natación del Norte de Buenos Aires</td><td>San Isidro</td></tr><tr><td>FCN</td><td>Federación Cordobesa de Natación</td><td>Córdoba</td></tr><tr><td>FESANA</td><td>Federación Santafesina de Natación</td><td>Santa Fe</td></tr><tr><td>FRN</td><td>Federación Rosarina de Natación</td><td>Rosario</td></tr><tr><td>FEN</td><td>Federación Entrerriana de Natación</td><td>Paraná</td></tr><tr><td>FEMEDDA</td><td>Federación Mendocina de Deportes Acuáticos</td><td>Guaymallén, Mendoza</td></tr><tr><td>FSJN</td><td>Federación Sanjuanina de Natación</td><td>San Juan</td></tr><tr><td>FESDA</td><td>Federación Sanluiseña de Deportes Acuáticos</td><td>San Luis</td></tr><tr><td>FESALNA</td><td>Federación Salteña de Natación</td><td>Salta</td></tr><tr><td>FEJUNA</td><td>Federación Jujeña de Natación</td><td>Jujuy</td></tr><tr><td>FTN</td><td>Federación Tucumana de Natación</td><td>Tucumán</td></tr><tr><td>FESADA</td><td>Asociación Santiagueña de Natación</td><td>Santiago del Estero</td></tr><tr><td>ARIN</td><td>Asociación Riojana de Natación</td><td>La Rioja</td></tr><tr><td>FENENA</td><td>Federación Neuquina de Natación</td><td>Neuquén</td></tr><tr><td>FERINA</td><td>Federación Rionegrina de Natación</td><td>Bariloche</td></tr><tr><td>FENACH</td><td>Federación de Natación de Chubut</td><td>Chubut</td></tr><tr><td>FESANADA</td><td>Federación Santacruceña de Natación</td><td>Santa Cruz</td></tr><tr><td>APN</td><td>Asociación Pampeana de Natación</td><td>La Pampa</td></tr><tr><td>FEWABA</td><td>Federación de Waterpolo de Buenos Aires</td><td>Waterpolo</td></tr></table></div><p class='m'>La misma página lista como clubes adherentes al Club de Regatas Corrientes, el Corrientes Tennis Club, el Club San Martín de Corrientes, el Club Regatas de Resistencia, ACADAP Natación Posadas, el Club Universitario del Nordeste (Chaco), la Asociación Curuzucuateña de Natación y la Asociación Catamarqueña.<sup>[1]</sup></p><div class='box'>La provincia de Buenos Aires aparece repartida entre cuatro federaciones (FENABA, FENBAS, FENADO y FANNBA), pero la página no detalla qué partidos o ciudades corresponden a cada una. Para saber cuál te corresponde hay que consultar a la federación.</div>",
-f:[U("CADDA · Afiliadas","https://cadda.org.ar/afiliadas/")],r:["cadda","tiempos-basicos"]},
-{id:"categorias",t:"Categorías de la CADDA por año de nacimiento",c:"Competencias",b:"I",s:"Qué categoría corresponde a cada año de nacimiento, con lo verificado y lo deducido.",
-h:"<p>La CADDA agrupa a los nadadores en categorías por año de nacimiento, cada una con dos subcategorías (1 y 2).</p><div class='tw'><table><tr><th>Categoría</th><th>Año de nacimiento</th><th>Estado</th></tr><tr><td>Infantiles 1</td><td>2016</td><td>✅ Reglamento 2026<sup>[1]</sup></td></tr><tr><td>Infantiles 2</td><td>2015</td><td>✅ Reglamento 2026<sup>[1]</sup></td></tr><tr><td>Menores 1</td><td>2014</td><td>✅ Reglamento 2026<sup>[1]</sup></td></tr><tr><td>Menores 2</td><td>2013</td><td>✅ Reglamento 2026<sup>[1]</sup></td></tr><tr><td>Cadetes 1</td><td>2012</td><td>🔎 Deducido (en 2024 era 2010)<sup>[2]</sup></td></tr><tr><td>Cadetes 2</td><td>2011</td><td>🔎 Deducido (en 2024 era 2009)<sup>[2]</sup></td></tr><tr><td>Juveniles 1</td><td>2010</td><td>🔎 Deducido (en 2024 era 2008)<sup>[3]</sup></td></tr></table></div><div class='box'>Las filas con 🔎 no figuran explícitas en un reglamento 2026 que haya podido leer: las calculé sumando dos años a lo publicado en 2024. Hay que confirmarlas con el reglamento de cada campeonato.</div><p>Para los campeonatos internacionales, la CADDA indica que la edad se determina al 31 de diciembre del año de la competencia (caso del Panamericano 2026).<sup>[4]</sup></p>",
-f:[U("CADDA · Reglamento Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf"),U("CADDA · Reglamento Campeonato Nacional de Cadetes 2024","https://cadda.org.ar/wp-content/uploads/2024/05/REGLAMENTO-CAMPEONATO-NACIONAL-DE-CADETES-2024.pdf"),U("CADDA · Reglamento Campeonato Nacional de Juveniles 2024","https://cadda.org.ar/wp-content/uploads/2024/07/REGLAMENTO-CAMPEONATO-NACIONAL-DE-JUVENILES.pdf"),U("CADDA · Informativa 024-2026 (Panam Aquatics Ibagué)","https://cadda.org.ar/wp-content/uploads/2026/03/Informativa-024-2026-PAQ-Ibague-2026.pdf")],r:["inf-menores","cadetes","tiempos-basicos"]},
-{id:"inf-menores",t:"Campeonato República Infantiles y Menores 2026",c:"Competencias",b:"V",s:"Reglas, puntaje y fechas del campeonato nacional para Infantiles 1 y 2 y Menores 1 y 2.",
-h:"<h2>Datos generales</h2><ul><li><b>Categorías:</b> Infantiles 1 (2016), Infantiles 2 (2015), Menores 1 (2014) y Menores 2 (2013).</li><li><b>Fechas:</b> del 10 al 13 de junio de 2026, en ocho jornadas con finales directas.</li><li><b>Licencia:</b> se exige la Licencia Única (LUN) de la CADDA actualizada 2026; los extranjeros que representen a una institución argentina deben certificar residencia.</li><li><b>Pileta:</b> de 25 o 50 metros, con al menos seis u ocho carriles. Se hace en la temporada de invierno.</li></ul><sup>[1]</sup><h2>Pruebas por nadador</h2><p>Máximo de 5 pruebas individuales para Infantiles y 6 para Menores, con tope de dos por jornada, más los relevos.<sup>[1]</sup></p><h2>Puntaje</h2><ul><li>Puestos 1º a 8º puntúan 9, 7, 6, 5, 4, 3, 2 y 1 punto. En relevos el puntaje es doble.</li><li>Infantiles 1: 200 combinado y 200 libre dan puntaje doble si se iguala o mejora la marca básica. Infantiles 2: 200 combinado y 400 libre.</li><li>Menores: lo mismo para 400 combinado, 800 libre mujeres y 1500 libre varones.</li><li>Récords: +3 de campeonato individual, +9 nacional de categoría individual, +6 de campeonato en relevos y +18 nacional de categoría en relevos (los de nacional de categoría rigen solo para Menores).</li></ul><sup>[1]</sup><h2>Títulos y selectivo</h2><p>El ganador de cada prueba individual y los integrantes del relevo ganador reciben el título de <b>Campeón Nacional de la Categoría</b>. Este campeonato es el único selectivo para los eventos de selección autofinanciados del segundo semestre de 2026 en esas categorías.<sup>[1]</sup></p><h2>Tiempos básicos</h2><p>Para anotarse en pruebas individuales se aplica la exigencia de tiempos básicos del Reglamento de las Disciplinas (art. 6, cap. XX). La tabla no está dentro de este reglamento.<sup>[1]</sup> Ver <a href='#a-tiempos-basicos'>Tiempos básicos y marcas</a>.</p>",
-f:[U("CADDA · Reglamento Campeonato Nacional Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf")],r:["categorias","tiempos-basicos","licencia"]},
-{id:"cadetes",t:"Campeonato República Cadetes 2026",c:"Competencias",b:"P",s:"Fechas y resultados destacados del campeonato nacional de Cadetes en 2026.",
-h:"<ul><li><b>Fechas:</b> la CADDA lo lista del 21 al 23 de mayo de 2026 y lo usó como evento clasificatorio para el Panamericano de Ibagué.<sup>[1]</sup> Una planilla de resultados lo titula «Campeonato República Cadetes 2026 – 21/05/2026 a 23/05/2026».<sup>[2]</sup></li><li>Un aviso de la CADDA menciona además un <b>Campeonato Nacional Cadetes 2026 del 19 al 21 de noviembre</b>, en el complejo de piscinas de FENABA.<sup>[3]</sup></li><li><b>Destacados:</b> Helena Arbeleche ganó seis pruebas en Cadetes 1 (50, 100 y 200 pecho, 100 libre, 200 y 400 combinado).<sup>[4]</sup> Ian Furlán (Unión de Santa Fe) ganó 100 y 200 libre con récord de campeonato en el natatorio de Parque Roca.<sup>[5]</sup></li></ul><div class='box'>En revisión: no pude confirmar en un reglamento 2026 la forma exacta de ambos campeonatos ni los años de nacimiento de Cadetes 1 y 2. Ver <a href='#a-categorias'>Categorías</a>.</div>",
-f:[U("CADDA · Informativa 024-2026","https://cadda.org.ar/wp-content/uploads/2026/03/Informativa-024-2026-PAQ-Ibague-2026.pdf"),U("CADDA · Resultados completos República Cadetes 2026","https://cadda.org.ar/wp-content/uploads/2026/06/resultados-completos-repUblica-cadetes-2026.pdf"),U("CADDA · Información de entradas, Nacional Cadetes de noviembre","https://cadda.org.ar/wp-content/uploads/2026/11/INFORMACION-COSTO-ENTRADA-NACIONAL-CADETES-DE-NOVIEMBRE.pdf"),U("La Opinión · Seis pruebas, seis oros","https://laopinionline.ar/articulo/helena-arbeleche-seis-oros-nacional-de-cadetes"),U("UNO Santa Fe · Unión en el Nacional de Cadetes 2026","https://www.unosantafe.com.ar/ovacion/union-se-destaco-el-campeonato-nacional-cadetes-2026-n10293846.html")],r:["categorias","panam-ibague"]},
-{id:"absoluto",t:"Campeonato Nacional Absoluto Open 2026",c:"Competencias",b:"P",s:"El torneo nacional de la categoría Mayores, selectivo para selecciones y evaluativo para becarios.",
-h:"<ul><li><b>Sede y fechas:</b> Parque Olímpico Roca. El reglamento dice del 6 al 9 de mayo de 2026 y la informativa de la CADDA lo lista del 5 al 9 de mayo.<sup>[1][2]</sup></li><li><b>Carácter:</b> es selectivo para las selecciones y preselecciones nacionales 2026 y evaluativo para nadadores becarios de la SDN y del ENARD.<sup>[1]</sup></li><li><b>Open:</b> pueden competir extranjeros autorizados por su federación nacional de origen.<sup>[1]</sup></li><li>En el reglamento 2025, podían participar nadadores desde la categoría Cadetes en adelante.<sup>[3]</sup></li></ul>",
-f:[U("CADDA · Reglamento Campeonato Nacional Absoluto Open 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-ABSOLUTO-OPEN-2026.pdf"),U("CADDA · Informativa 024-2026","https://cadda.org.ar/wp-content/uploads/2026/03/Informativa-024-2026-PAQ-Ibague-2026.pdf"),U("CADDA · Reglamento República Junior y Argentino Absoluto 2025","https://cadda.org.ar/wp-content/uploads/2025/11/REGLAMENTO-CAMPEONATO-REPUBLICA-JUNIOR-Y-ARGENTINO-ABSOLUTO-2025.pdf")],r:["panam-ibague","calendario"]},
-{id:"panam-ibague",t:"Panam Aquatics Ibagué 2026",c:"Competencias",b:"V",s:"El 5º Campeonato Panamericano de Natación y cómo se armó la selección argentina.",
-h:"<ul><li><b>Evento:</b> 5º Campeonato Panamericano de Natación (Panam Aquatics), Ibagué, Colombia, del 8 al 12 de julio de 2026.</li><li><b>Financiamiento:</b> autofinanciado, coordinado por la CADDA.</li><li><b>Edad:</b> se determina al 31 de diciembre de 2026.</li><li><b>Eventos clasificatorios:</b> Campeonato República Juvenil y Junior (21 al 25 de abril), Nacional Absoluto (5 al 9 de mayo) y República Cadetes (21 al 23 de mayo).</li><li><b>Designaciones:</b> juvenil y mayor el 11 de mayo; cadete el 25 de mayo. Aceptación por mail hasta el 27 de mayo (juvenil y junior) y el 29 de mayo (cadetes).</li><li><b>Seña del viaje:</b> USD 2000 hasta el 18 de mayo.</li><li><b>Cuerpo técnico:</b> un jefe de equipo, un entrenador jefe del ETN y un entrenador asistente, designados por la CADDA.</li></ul><sup>[1][2]</sup>",
-f:[U("CADDA · Informativa 024-2026","https://cadda.org.ar/wp-content/uploads/2026/03/Informativa-024-2026-PAQ-Ibague-2026.pdf"),U("CADDA · Normas selectivas Ibagué 2026","https://cadda.org.ar/wp-content/uploads/2026/03/NORMAS-SELECTIVAS-IBAGUE-2026.pdf")],r:["absoluto","cadetes"]},
-{id:"tiempos-basicos",t:"Tiempos básicos y marcas para competir",c:"Competencias",b:"P",s:"Qué son los tiempos básicos, qué se sabe y qué falta confirmar para Cadetes masculino 2026 en Buenos Aires.",
-h:"<h2>Cómo funciona</h2><ul><li>Los reglamentos de los campeonatos nacionales exigen «tiempos básicos» para anotarse en pruebas individuales, según el <b>art. 6 del cap. XX</b> del Reglamento de las Disciplinas de la CADDA.<sup>[1][2]</sup></li><li>El tiempo debe haberse logrado dentro del período anual anterior al inicio del campeonato y estar ingresado en el <b>Ranking oficial de la CADDA</b>.<sup>[1]</sup></li><li>En Infantiles 1 y 2 no hay tiempos básicos para las pruebas individuales comunes, pero sí hace falta tener un tiempo registrado; para los 200 combinado y 200 libre (Infantil 1) y 200 combinado y 400 libre (Infantil 2) sí se piden.<sup>[3]</sup></li></ul><div class='box'><b>Pendiente.</b> No encontré publicada la tabla de tiempos básicos 2026 de Cadetes masculino, ni la tabla de pase a federado de las federaciones de Buenos Aires (FENABA, FENBAS, FENADO, FANNBA). Hay que pedírsela a la federación o a la CADDA.</div><h2>Un ejemplo viejo de otra federación</h2><p class='m'>Tabla de pase de nadadores promocionales a federados de la Federación Rosarina (Santa Fe), con fecha estimada de 2021. <b>No es de Buenos Aires ni de 2026.</b><sup>[4]</sup></p><div class='tw'><table><tr><th>Prueba</th><th>Menores 1 var.</th><th>Menores 2 var.</th><th>Cadetes 1 var.</th></tr><tr><td>50 libre</td><td>36.50</td><td>34.00</td><td>31.50</td></tr><tr><td>100 mariposa</td><td>1:35.00</td><td>1:28.00</td><td>1:20.00</td></tr><tr><td>50 espalda</td><td>46.50</td><td>43.50</td><td>37.00</td></tr><tr><td>200 combinado</td><td>3:22.00</td><td>3:05.00</td><td>2:52.00</td></tr></table></div><p class='m'>Esa tabla aclara que no hace falta lograr una marca para obtener la licencia nacional.<sup>[4]</sup></p>",
-f:[U("CADDA · Reglamento Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf"),U("CADDA · Reglamento Campeonato Nacional Juveniles y Junior 2026","https://cadda.org.ar/wp-content/uploads/2026/08/REGLAMENTO-CAMPEONATO-NACIONAL-JUVENIL-Y-JUNIOR-2026.pdf"),U("FENBAS · Reglamento Infantiles y Menores","https://www.fenbas.com.ar/media/1559573481/REGLAMENTO.pdf"),U("Federación Rosarina de Natación · Tabla de tiempos de pase a federados","https://rosarionatacion.com/site/wp-content/uploads/2021/09/Tabla-de-Tiempos-de-pase-a-Federados-FRN.pdf")],r:["federaciones","licencia","categorias"]},
-{id:"licencia",t:"Licencia Única Nacional (LUN) y obligaciones",c:"Reglas",b:"P",s:"Qué se pide a nadadores, clubes y entrenadores en los campeonatos nacionales.",
-h:"<ul><li>Para el campeonato de Infantiles y Menores 2026 se exige la LUN de la CADDA actualizada 2026.<sup>[1]</sup></li><li>Todos los tiempos de las pruebas deben estar en el Ranking oficial de la CADDA.<sup>[1]</sup></li><li>Quien represente al equipo debe ser entrenador nacional reconocido por la CADDA y es el único autorizado a reclamar ante el árbitro general. Los reclamos son por escrito, dentro de los 30 minutos del resultado oficial, y llevan un arancel equivalente a una licencia nacional que se devuelve si prospera.<sup>[1]</sup></li><li>Quien no se presenta a una prueba ya ratificada no puede competir más ese día y paga el equivalente a una licencia nacional.<sup>[1]</sup></li></ul>",
-f:[U("CADDA · Reglamento Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf")],r:["tiempos-basicos","inf-menores"]},
-{id:"programa",t:"Programa de pruebas de World Aquatics",c:"Reglas",b:"P",s:"Qué distancias y estilos se nadan en los Juegos Olímpicos y los mundiales.",
-h:"<ul><li><b>Juegos Olímpicos:</b> libre 50, 100, 200, 400, 800 y 1500 m; espalda, pecho y mariposa 100 y 200 m; combinado 200 y 400 m; relevos libre 4x100 y 4x200 m (más relevos combinados).<sup>[1]</sup></li><li><b>Mundial en pileta de 50 m:</b> espalda, pecho y mariposa se nadan también en 50 m.<sup>[1]</sup></li><li><b>Mundial en pileta de 25 m:</b> incluye combinado de 100, 200 y 400 m y relevo combinado 4x100.<sup>[2]</sup></li><li><b>Marcas de clasificación:</b> para los Juegos, el Mundial y el Mundial Junior solo valen tiempos hechos en piletas de 50 m; para el Mundial de 25 m valen de 25 o 50 m.<sup>[2]</sup></li></ul><div class='box'>Es un resumen de extractos. El programa completo, incluidos los relevos mixtos, está en el reglamento de World Aquatics.</div>",
-f:[U("World Aquatics · Competition Regulations (extracto, 2023)","https://uk.gomotionapp.com/banburyasc/UserFiles/File/Officials/world-aquatics-competition-regulations-5th-july-2023-final-revised-swimming-extract_000240.pdf"),U("World Aquatics · Swimming Rules (copia de Special Olympics)","https://media.specialolympics.org/resources/sports-essentials/swimming/m-e-r-c/World-Aquatics-Swimming-Rules-EN.pdf")],r:["estilos"]},
-{id:"estilos",t:"Los cuatro estilos y el combinado",c:"Reglas",b:"P",s:"Orden de los estilos y algunas faltas típicas según World Aquatics.",
-h:"<ul><li><b>Combinado individual:</b> mariposa, espalda, pecho y libre, en ese orden.<sup>[1]</sup></li><li><b>Relevo combinado:</b> espalda, pecho, mariposa y libre.<sup>[1]</sup></li><li><b>Libre:</b> cualquier estilo distinto de espalda, pecho y mariposa; hay que tocar la pared con alguna parte del cuerpo en cada giro y en la llegada.<sup>[2]</sup></li></ul><h2>Faltas que figuran en la tarjeta de referencia</h2><ul><li>Salir antes de la señal (SW 4.4).<sup>[3]</sup></li><li>Espalda: no estar de espaldas al salir de la pared después del giro (SW 6.4).<sup>[3]</sup></li><li>Pecho: más de una patada de mariposa antes de la primera patada de pecho tras la salida o el giro (SW 7.1).<sup>[3]</sup></li><li>Mariposa: que la cabeza no rompa la superficie antes de los 15 m desde la salida o el giro.<sup>[3]</sup></li><li>Combinado: orden de estilos incorrecto o un estilo distinto en la sección libre.<sup>[3]</sup></li></ul><div class='box'>Las reglas completas están en el reglamento vigente de World Aquatics; hay una tarjeta de referencia en vigor desde el 13 de marzo de 2026.</div>",
-f:[U("USA Swimming · Officials briefing","https://www.usaswimming.org/docs/default-source/officialsdocuments/officials-training-resources/clinic-resources/officials-briefing.pdf"),U("Semmelweis · Swimming notes (extracto de reglas)","https://semmelweis.hu/sportkozpont/files/2024/11/swimming-notes-sport-and-lifestyle.pdf"),U("World Aquatics · Swimming Reference Card","https://media.specialolympics.org/resources/sports-essentials/swimming/m-e-r-c/Swimming-Reference-Card-EN.pdf")],r:["programa"]},
-{id:"calendario",t:"Calendario 2026 de natación argentina",c:"Competencias",b:"P",s:"Fechas de campeonatos nacionales de 2026 que figuran en documentos de la CADDA.",
-h:"<div class='tw'><table><tr><th>Evento</th><th>Fecha</th><th>Fuente</th></tr><tr><td>República Juvenil y Junior</td><td>21 al 25 de abril</td><td>Informativa 024-2026</td></tr><tr><td>Nacional Absoluto Open</td><td>5 al 9 de mayo (el reglamento dice 6 al 9)</td><td>Informativa y reglamento</td></tr><tr><td>República Cadetes</td><td>21 al 23 de mayo</td><td>Informativa 024-2026</td></tr><tr><td>República Infantiles y Menores</td><td>10 al 13 de junio</td><td>Reglamento 2026</td></tr><tr><td>Panam Aquatics Ibagué</td><td>8 al 12 de julio</td><td>Informativa 024-2026</td></tr><tr><td>Nacional Cadetes</td><td>19 al 21 de noviembre</td><td>Aviso de entradas</td></tr></table></div><p class='m'>El Campeonato Nacional de Juveniles y Junior 2026 también tiene reglamento publicado en la CADDA; falta confirmar su fecha.</p>",
-f:[U("CADDA · Informativa 024-2026","https://cadda.org.ar/wp-content/uploads/2026/03/Informativa-024-2026-PAQ-Ibague-2026.pdf"),U("CADDA · Reglamento Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf"),U("CADDA · Calendario","https://cadda.org.ar/events/mes/")],r:["absoluto","cadetes","panam-ibague","inf-menores"]},
-{id:"glosario",t:"Glosario",c:"Reglas",b:"P",s:"Palabras de los reglamentos: tiempo básico, final directa, cancheo y más.",
-h:"<ul><li><b>LUN:</b> Licencia Única Nacional de la CADDA.</li><li><b>Tiempo básico:</b> marca mínima que se exige para anotarse en una prueba individual.</li><li><b>Ranking oficial:</b> registro de tiempos de la CADDA donde deben estar las marcas.</li><li><b>Final directa:</b> prueba que se nada una sola vez como final, sin eliminatorias, con carriles asignados por tiempo de inscripción.</li><li><b>Cancheo:</b> asignación de series y carriles según los tiempos de inscripción (uso de los reglamentos argentinos).</li><li><b>Récord de campeonato / de categoría:</b> la mejor marca en ese torneo o la mejor de esa categoría a nivel nacional; suman puntos extra en algunos campeonatos.</li></ul>",
-f:[U("CADDA · Reglamento Infantiles y Menores 2026","https://cadda.org.ar/wp-content/uploads/2026/04/REGLAMENTO-CAMPEONATO-NACIONAL-INFANTILES-Y-MENORES-2026.pdf")],r:["tiempos-basicos"]},
-{id:"metodo",t:"Cómo se arma la Wikición y qué falta",c:"Proyecto",b:"V",s:"Reglas de verificación, estado de los artículos y pendientes.",
-h:"<h2>Reglas</h2><ul><li>Cada dato sale de una fuente que se cita al pie. Priorizo documentos oficiales (CADDA, World Aquatics).</li><li>Si algo no figura explícito, lo marco como <b>inferido</b> o <b>pendiente</b>, no lo afirmo.</li><li>Las etiquetas indican el estado: ✅ verificado, 🟡 parcial, 🔎 con datos inferidos.</li><li>Última revisión: "+UPD+".</li></ul><h2>Pendientes</h2><ul><li>Tabla de tiempos básicos 2026 (art. 6, cap. XX), en especial Cadetes masculino.</li><li>Tablas de pase a federado de FENABA, FENBAS, FENADO y FANNBA.</li><li>Años de nacimiento 2026 de Cadetes y Juveniles en reglamentos de ese año.</li><li>Récords nacionales y rankings (la CADDA los publica en carpetas aparte).</li><li>Aguas abiertas: categorías y distancias del Circuito Argentino 2025/2026.</li><li>Becas ENARD y SDN: requisitos.</li></ul><p class='m'>Si tenés un documento o una tabla de tu federación, pasámelo y lo cargo con su fuente.</p>",
-f:[],r:["tiempos-basicos","categorias"]}
-];
-var ST={q:"",c:""},app=document.getElementById("app");
-function esc(s){return s.replace(/<[^>]*>/g,"")}
-function bd(k){return"<span class='bd "+BD[k][1]+"'>"+BD[k][0]+"</span>"}
-function find(id){return A.filter(function(a){return a.id==id})[0]}
-function item(a){return"<a class='it' href='#a-"+a.id+"'><b>"+a.t+"</b><span>"+a.c+" · "+a.s+"</span></a>"}
-function home(){app.innerHTML="<div class='hero'><div class='card'><div class='lab'>Juego</div><h1>El Nadador</h1><p>Viví la carrera de un nadador argentino: categorías de la CADDA, provinciales, nacionales y torneos internacionales, con minijuegos, tienda y prensa.</p><a class='btn' href='"+GAME+"' target='_blank' rel='noopener'>🎮 Jugar ahora</a></div><div class='card'><div class='lab'>Enciclopedia</div><h1>Wikición</h1><p>La wiki de la natación: instituciones, categorías, campeonatos, reglas y tiempos, siempre con la fuente a la vista.</p><a class='btn' href='#wiki'>📚 Entrar a la Wikición</a></div></div><h2>Artículos destacados</h2>"+["categorias","inf-menores","tiempos-basicos","federaciones"].map(function(i){return item(find(i))}).join("")}
-function wiki(){var cs=Object.keys(CAT),h="<div class='lab'>Wikición</div><h1>Enciclopedia de natación</h1><p class='m'>"+A.length+" artículos. Última revisión: "+UPD+".</p><input id='q' placeholder='Buscar artículos…' value='"+ST.q.replace(/'/g,"&#39;")+"' oninput='ST.q=this.value;list()'><div class='chips'><button class='chip"+(ST.c?"":" on")+"' onclick='ST.c=\"\";wiki()'>Todos</button>"+cs.map(function(c){return"<button class='chip"+(ST.c==c?" on":"")+"' onclick='ST.c=\""+c+"\";wiki()'>"+c+"</button>"}).join("")+"</div><div id='ls'></div>";app.innerHTML=h;list()}
-function list(){var q=ST.q.toLowerCase(),r=A.filter(function(a){return(!ST.c||a.c==ST.c)&&(!q||(a.t+" "+a.s+" "+esc(a.h)).toLowerCase().indexOf(q)>=0)});document.getElementById("ls").innerHTML=r.length?r.map(item).join(""):"<p class='m'>No hay resultados.</p>"}
-function art(id){var a=find(id);if(!a){wiki();return}
-var h="<p class='m'><a href='#wiki'>← Wikición</a> · "+a.c+"</p><h1>"+a.t+"</h1><p>"+bd(a.b)+"<span class='m'>Revisado el "+UPD+"</span></p><p class='m'>"+a.s+"</p><div class='card'>"+a.h+"</div>";
-if(a.f.length)h+="<h3>Fuentes</h3><ol class='src'>"+a.f.map(function(s){return"<li><a href='"+s[1]+"' target='_blank' rel='noopener'>"+s[0]+"</a></li>"}).join("")+"</ol>";
-if(a.r.length)h+="<h3>Ver también</h3>"+a.r.map(function(i){return item(find(i))}).join("");app.innerHTML=h}
-function route(){var h=(location.hash||"#inicio").slice(1);document.getElementById("n1").className=h=="inicio"?"on":"";document.getElementById("n2").className=h!="inicio"?"on":"";
-if(h=="inicio")home();else if(h=="wiki")wiki();else if(h.indexOf("a-")==0)art(h.slice(2));else home();scrollTo(0,0)}
-addEventListener("hashchange",route);route();
+var N={fa:"Fama",en:"Energía",ela:"Elasticidad",des:"Deslizamiento",fue:"Fuerza",rap:"Rapidez",res:"Resistencia",con:"Confianza"};
+var K=["ela","des","fue","rap","res","con"];
+var RG={P:["Buenos Aires","Ciudad de Buenos Aires","Córdoba","Santa Fe","Entre Ríos","La Pampa"],C:["Mendoza","San Juan","San Luis","La Rioja"],NO:["Salta","Jujuy","Tucumán","Catamarca","Santiago del Estero"],NE:["Corrientes","Misiones","Chaco","Formosa"],PA:["Neuquén","Río Negro","Chubut","Santa Cruz","Tierra del Fuego"]};
+var RB={P:[{des:5},"Región pampeana: muchas piletas y torneos (+5 Deslizamiento)"],C:[{res:6},"Cuyo: entrenás con altura (+6 Resistencia)"],NO:[{ela:5},"NOA: clima cálido que te suelta el cuerpo (+5 Elasticidad)"],NE:[{fue:5},"NEA: entrenás en ríos con corriente (+5 Fuerza)"],PA:[{con:6},"Patagonia: el frío te hace fuerte de cabeza (+6 Confianza)"]};
+var NAT={Infantiles:"Campeonato República Infantiles y Menores",Menores:"Campeonato República Infantiles y Menores",Cadetes:"Campeonato Nacional de Cadetes",Juveniles:"Campeonato Nacional de Juveniles",Mayores:"Campeonato Argentino Absoluto Open"};
+var INT={17:"Sudamericano Juvenil",19:"Campeonato Sudamericano",21:"Juegos Panamericanos",23:"Campeonato Mundial",25:"Juegos Olímpicos",27:"Campeonato Mundial",29:"Juegos Olímpicos"};
+var T=[
+["Tu entrenador propone doble turno toda la semana.",[["Banco el doble turno",{res:6,fue:3,en:-16}],["Hago solo el turno de la mañana",{des:3,res:2,en:-4}],["Pido descansar la semana",{en:14,ela:-2,con:-2}]]],
+["La pileta del club cierra por reparaciones.",[["Entreno en el río o el mar con el club",{res:6,fue:4,en:-12}],["Hago gimnasio en seco",{fue:7,des:-2,en:-8}],["Aprovecho para hacer yoga",{ela:8,en:2}]]],
+["Te duele un poco el hombro después de entrenar.",[["Sigo nadando igual",{fue:3,ela:-4,con:-3,en:-6}],["Hago kinesiología y bajo la carga",{ela:5,en:6}],["Nado solo patadas con tabla",{rap:4,des:2,en:-4}]]],
+["Un compañero te desafía a un 100 metros a todo o nada.",[["Acepto y le meto",{rap:6,con:5,en:-10}],["Lo rechazo, tengo un plan",{con:-2,en:4}],["Propongo hacerlo por relevos",{con:4,res:2,en:-6}]]],
+["Tenés una prueba importante en el colegio esta semana.",[["Estudio de noche y entreno cansado",{en:-14,con:-3}],["Estudio en el micro y entreno normal",{con:4,en:-6}],["Pido mover la fecha",{en:6,con:-2}]]],
+["El técnico quiere cambiarte la brazada.",[["Lo pruebo con paciencia",{des:6,ela:3,con:-4}],["Me quedo con la mía",{con:5,des:-2}],["Mezclo las dos según la serie",{des:3,rap:3,en:-6}]]],
+["Te ofrecen una semana de entrenamiento en altura.",[["Voy completa",{res:9,con:3,en:-12}],["Prefiero quedarme en casa",{en:8,con:-1}],["Voy solo la mitad del tiempo",{res:4,en:-5}]]],
+["Te agarra un resfrío leve.",[["Nado igual con abrigo",{fue:-3,en:-10}],["Me quedo en cama con té con miel",{en:8,con:-2}],["Hago movilidad suave",{ela:4,en:2}]]],
+["Hay un asado de cumpleaños de tu mejor amigo.",[["Voy y como de todo",{con:6,en:-8}],["Voy, como poco y me voy temprano",{con:3,en:-2}],["No voy, tengo entrenamiento",{res:3,con:-4}]]],
+["Te proponen trabajar salidas con video en cámara lenta.",[["Lo hago, quiero ver cada detalle",{des:5,rap:5,en:-8}],["Prefiero repetir salidas sin video",{rap:4,en:-6}],["Me aburre, entreno otra cosa",{fue:3,en:-4}]]]];
+var V=[
+["Mañana tenés competencia. ¿Qué cenás?",[["Arroz con atún y zanahoria rallada",{en:12,res:4,ela:2}],["Empanadas fritas y gaseosa",{con:4,res:-3,en:-4}],["Ensalada y nada más",{en:-10,con:-2}]]],
+["Mañana tenés competencia. ¿Cómo cerrás el día?",[["Me acuesto temprano y apago el celular",{en:12,con:4}],["Veo una serie hasta tarde",{con:3,en:-8}],["Repaso la carrera en la cabeza una y otra vez",{des:2,con:-4,en:-10}]]],
+["Mañana tenés competencia y tu familia quiere salir a pasear.",[["Doy una vuelta corta y vuelvo",{ela:3,con:4,en:-2}],["Salgo toda la tarde",{con:5,en:-12}],["Me quedo en el hotel descansando",{en:8,ela:-2}]]],
+["Mañana tenés competencia. Tu entrenador propone un último ajuste.",[["20 minutos suaves de técnica",{des:5,ela:3,en:-4}],["Prefiero no tocar nada",{con:2,en:4}],["Una serie fuerte para sentirme listo",{rap:4,fue:3,en:-14}]]]];
+var M=[
+["Es el día de la carrera. ¿Qué desayunás?",[["Yogur con granola y frutas",{en:12,res:3}],["Medialunas con café",{rap:2,res:-3,en:-2}],["Tostadas con dulce de leche y jugo",{en:8,rap:2}]]],
+["Falta una hora y tenés la pileta de calentamiento.",[["600 metros progresivos con aceleraciones",{rap:3,des:4,ela:3,en:-7}],["Solo elongación y saltos en seco",{ela:5,rap:-3,en:2}],["1500 metros para soltar los nervios",{res:4,en:-16}]]],
+["Estás en la cámara de llamada y los nervios aprietan.",[["Auriculares y respiración lenta",{con:10,en:2}],["Charlo con un rival que conocés",{con:5,en:-1}],["Miro los brazos y los tiempos de los demás",{con:-8}]]],
+["Antes de salir te ofrecen algo para tomar.",[["Isotónica a sorbos",{en:8,res:3}],["Mucha agua de golpe",{con:-1,en:-3}],["Mate caliente",{con:3,rap:-2,en:2}]]]];
+var Z=[
+["En mariposa, ¿cómo se toca la pared?",["Con las dos manos a la vez","Con una mano","Con el pie"],0],
+["¿Qué categoría CADDA es la de 14 y 15 años?",["Cadetes","Menores","Infantiles"],0],
+["¿Cuánto mide una pileta olímpica?",["25 metros","50 metros","33 metros"],1],
+["¿Qué organismo fiscaliza los campeonatos nacionales de natación?",["CADDA","AFA","COA"],0],
+["¿Qué pasa si un nadador se adelanta en la salida?",["Se descalifica","Nada igual","Repite la prueba"],0],
+["¿Cuáles son los cuatro estilos del combinado individual?",["Mariposa, espalda, pecho y libre","Crol, pecho y dos más de espalda","Solo crol y pecho"],0],
+["¿Para qué sirve tomar líquido durante un torneo largo?",["Mantener energía y rendimiento","Hacer más peso","Nada, es solo costumbre"],0]];
+function nw(a,k){P.u=P.u||{};var u=P.u[k]=P.u[k]||[],f=a.filter(function(e){return u.indexOf(e[0])<0});if(!f.length){u.length=0;f=a}var e=pk(f,1)[0];u.push(e[0]);return e}
+function evp(){var a=P.age;return(a<14?EVK:a<19?EVT:EVA).concat(T)}
+var EVK=[
+["Hace mucho frío y tu mamá te lleva al club igual.",[["Entro con ganas",{con:5,res:2,en:-6}],["Me quedo en casa con chocolate caliente",{en:8,con:-3}],["Hago un calentamiento extra en seco",{ela:4,en:-3}]]],
+["En el club hay un torneo interno de relevos con tus amigos.",[["Nado fuerte por mi equipo",{rap:4,con:5,en:-8}],["Guardo fuerzas para el torneo de verdad",{en:5,con:-1}],["Animo a mis amigos desde el borde",{con:4}]]],
+["El profe de gimnasia propone jugar al waterpolo con todo el curso.",[["Juego a pleno",{fue:5,res:3,en:-10}],["Juego tranquilo",{fue:2,con:3,en:-4}],["Prefiero mirar",{en:4}]]],
+["Hoy toca patada con tabla.",[["Pateo sin parar",{fue:5,rap:2,en:-9}],["Pateo concentrado en la técnica",{des:5,en:-4}],["Me distraigo charlando",{con:4,des:-2}]]],
+["Tu primo te ofrece golosinas antes de entrenar.",[["Me como todas",{rap:-2,con:3,en:-6}],["Guardo una para después",{con:2,en:2}],["Las rechazo con una sonrisa",{con:1,en:4}]]],
+["Hoy practican el viraje con voltereta.",[["Lo repito veinte veces",{des:5,rap:3,en:-10}],["Me mareo y paro",{con:-3,en:2}],["Lo practico con ayuda del técnico",{des:4,con:3,en:-4}]]]];
+var EVT=[
+["Tus amigos de la escuela te invitan a una juntada el sábado a la noche.",[["Voy un rato y me cuido",{con:5,en:-5}],["No voy, mañana entreno",{res:3,con:-4,en:4}],["Voy y me quedo hasta tarde",{con:8,res:-3,en:-16}]]],
+["Tenés exámenes finales y entrenamiento a la mañana.",[["Madrugo para repasar y entreno",{con:2,en:-12}],["Falto a un entrenamiento",{res:-2,en:8}],["Entreno y estudio en el colectivo",{con:3,en:-6}]]],
+["El club te propone dar clases a los más chicos.",[["Acepto, se aprende enseñando",{des:3,con:6,en:-8}],["Prefiero no sumar obligaciones",{en:5}],["Doy una sola clase para probar",{con:3,en:-4}]]],
+["Tu mejor amigo del equipo se va a otro club.",[["Le deseo suerte y sigo enfocado",{con:6,en:-2}],["Me enojo y me desmotivo",{con:-6}],["Hablo con el técnico para sumar gente nueva",{con:4,en:-3}]]],
+["Tu entrenador sugiere trabajar la mentalidad con un psicólogo deportivo.",[["Voy con ganas",{con:8,en:-4}],["Voy sin muchas ganas",{con:3}],["No creo que sirva",{con:-3,en:3}]]],
+["Hay doble turno de gimnasio con pesas.",[["Levanto fuerte con buena técnica",{fue:7,en:-14}],["Hago un circuito liviano",{fue:3,ela:2,en:-6}],["Salteo el gimnasio",{fue:-3,en:6}]]]];
+var EVA=[
+["Te ofrecen un trabajo que choca con tus horarios de entrenamiento.",[["Lo rechazo para seguir nadando",{con:3,res:3,en:-4}],["Lo acepto y entreno de noche",{con:2,en:-12}],["Negocio horarios flexibles",{con:6,en:-5}]]],
+["Un sponsor local te ofrece equipamiento nuevo.",[["Acepto y pruebo todo",{con:6,des:3}],["Pido solo lo que uso",{con:3}],["Dudo y no respondo",{con:-2}]]],
+["Te citan a un campus de selección de la CADDA.",[["Voy con todo",{con:6,rap:3,en:-12}],["Voy a ver cómo es",{con:3,en:-6}],["Me quedo entrenando en casa",{res:2,con:-3}]]],
+["Sentís una molestia crónica en la espalda.",[["Consulto con un médico del deporte",{ela:5,en:4}],["Aguanto y sigo",{fue:3,ela:-5,en:-8}],["Hago pilates y trabajo de core",{ela:4,fue:2,en:-6}]]],
+["Tu pareja quiere hacer un viaje largo en plena temporada.",[["Viajo y entreno donde pueda",{con:5,res:-3,en:-8}],["Lo pospongo",{con:-2,en:3}],["Lo hacemos corto, un fin de semana",{con:5,en:-3}]]],
+["Un chico del club te pide consejos.",[["Le doy toda mi experiencia",{con:7,en:-3}],["Le doy dos consejos rápidos",{con:3}],["Estoy muy ocupado",{con:-1,en:2}]]]];
+V.push(["Mañana tenés competencia y el hotel te dio una habitación ruidosa.",[["Pido cambiar de habitación",{en:8,con:2}],["Uso tapones y duermo igual",{en:5}],["Me quedo con el celular",{en:-10,con:-3}]]],
+["Mañana tenés competencia. Te llegan mensajes de apoyo de tu familia.",[["Los leo y me emociono",{con:8}],["Los guardo para después",{con:2}],["Me siento presionado",{con:-6}]]],
+["Mañana tenés competencia y el hotel tiene pileta libre.",[["Nado 10 minutos suaves",{des:3,ela:2,en:-3}],["Me quedo afuera",{en:4}],["Hago carrera con otros nadadores",{rap:3,con:3,en:-12}]]]);
+M.push(["Hay viento y frío en la pileta al aire libre.",[["Me abrigo y entro en calor extra",{ela:3,en:-4}],["Me saco el abrigo enseguida",{con:-2,en:-8}],["Me concentro en lo mío",{con:5}]]],
+["Se atrasa tu serie 30 minutos.",[["Mantengo el calor con movilidad",{ela:4,en:-3}],["Me siento a esperar",{rap:-3,en:3}],["Escucho música",{con:5}]]],
+["Un rival te dice algo para ponerte nervioso.",[["Lo ignoro y respiro",{con:7}],["Le contesto",{con:-5,en:-3}],["Lo miro y sonrío",{con:4}]]]);
+Z.push(["En el 200 combinado individual, ¿en qué orden se nada?",["Mariposa, espalda, pecho y libre","Libre, pecho, espalda y mariposa","Espalda, libre, pecho y mariposa"],0],
+["En pecho, ¿qué patada se usa?",["Patada de pecho, tipo rana","Patada alterna de crol","Solo delfín"],0],
+["¿Cuántos largos son 200 m en una pileta de 50 m?",["4","2","8"],0],
+["¿Qué significa la sigla CADDA?",["Confederación Argentina de Deportes Acuáticos","Club Argentino de Deportes y Atletismo","Comité Argentino de Natación"],0],
+["¿Qué conviene hacer antes de entrenar fuerte?",["Entrar en calor","Comer un asado","Dormir una siesta"],0],
+["En crol, ¿cómo se mueven los brazos?",["De forma alternada","A la vez","Solo uno"],0],
+["¿Por qué importa la técnica de la salida?",["Da ventaja desde el primer segundo","No importa","Solo por prolijidad"],0],
+["¿Cuál es la prueba de pileta más larga para mayores?",["1500 metros libres","400 metros","200 combinado"],0],
+["¿Cómo se sale en espalda?",["Desde adentro del agua, agarrado al borde","Con salto desde el taco","Corriendo"],0]);
+var MQ=[["400 metros en pileta de 50 m: ¿cuántos largos son?",["8","4","16"],0],
+["100 metros en pileta de 25 m: ¿cuántos virajes hacés?",["3","4","2"],0],
+["Pasás los 50 m en 28 s y llegás a los 100 m en 58 s. ¿Cuánto tardó el segundo 50?",["30 s","28 s","32 s"],0],
+["1500 m en pileta de 50 m: ¿cuántos largos?",["30","15","60"],0],
+["Bajás 0,5 s por mes. ¿Cuánto bajás en 6 meses?",["3 s","2 s","6 s"],0],
+["En un 200 combinado, ¿cuántos metros nadás de cada estilo?",["50","25","100"],0]];
+var RVN=["Santiago Ferreyra","Valentina Acosta","Ignacio Peralta","Camila Rojas","Federico Domínguez","Lucía Benítez","Matías Giménez","Julieta Sosa"],PR=["La Gaceta Acuática","Revista Brazada","Diario del Club","Radio Pileta","Natación Hoy"];
+function press(){var R=P.rv,up=R.m>ovr(),e;
+if(Math.random()<.55){if(up)e=['Un periodista te pregunta por <b>'+R.n+'</b> ('+R.k+'), que tiene más media que vos ('+R.m+' contra '+ovr()+'). Dice que todavía no estás a su nivel.',[["Respondo en la pileta, no en la prensa",{con:5,rap:2}],["Lo elogio y digo que aprendo de él",{con:3,fa:4}],["Lo provoco: le digo que lo voy a alcanzar",{con:7,fa:6,en:-4,rv:2}]]];
+else e=['Un periodista te dice que le venís ganando a <b>'+R.n+'</b> ('+R.w+' a '+R.l+' en el historial) y que toda la presión es tuya.',[["Digo que el rival es peligroso",{con:3,fa:3}],["Me muestro confiado",{con:6,fa:5,en:-3}],["Digo que ya lo superé",{con:4,fa:7,rv:3}]]]}
+else e=pk([['Una radio te invita a una entrevista larga antes de la competencia.',[["Voy y hablo de mi esfuerzo",{fa:6,con:3,en:-6}],["Voy cinco minutos",{fa:3,en:-2}],["No voy, me concentro",{con:2,fa:-2,en:4}]]],['Los hinchas de tu club te esperan para sacarse fotos.',[["Me saco fotos con todos",{fa:5,con:5,en:-6}],["Solo con los chicos",{fa:3,con:4}],["Me encierro a concentrarme",{con:-1,en:4}]]]],1)[0];
+evt(e,"Prensa")}
+function riv(p,rv,nm){var R=P.rv,ri=rv.findIndex(function(x){return x.rv})+1,win=p<ri;if(win)R.w++;else R.l++;var f=R.n.split(" ")[0],hl=[];
+if(R.w>=3)ach("rv3","Le ganaste 3 duelos a tu rival ⚔️");if(R.w>=6)ach("rv6","Le ganaste 6 duelos a tu rival ⚔️⚔️");
+hl.push(win?P.n+" le gana el duelo a "+R.n+": el historial está "+R.w+" a "+R.l:R.n+" volvió a ganarle a "+P.n+" en el "+nm);
+if(p==1)hl.push("¡"+P.n+" se queda con el "+nm+"!");else if(p>6)hl.push("Dudas en "+P.club+": "+P.n+" no pudo con la presión");
+if(P.ps>=3)hl.push("Racha de "+P.ps+" podios seguidos: ¿el próximo fenómeno de "+P.prov+"?");
+if(!win&&R.m>ovr())hl.push("«"+f+": no me preocupa "+P.n+"»");else if(win&&R.m<ovr())hl.push("«"+f+": la próxima no me gana»");
+if(P.st.fa>=60)hl.push("Fama en alza: "+P.n+" ya es tapa en "+P.prov);
+var h='<div class="news"><div class="day">📰 '+pk(PR,1)[0]+'</div>';pk(hl,Math.min(2,hl.length)).forEach(function(x){h+='<div class="hl">'+x+'</div>'});
+return h+'<div class="vs">⚔️ '+R.n+' terminó '+ri+'º · Historial: '+R.w+' ganados, '+R.l+' perdidos</div></div>'}
+function vr(l,a,b){var d=a-b;return'<div class="lr"><span>'+l+'</span><span class="ge">vos <b>'+a+'</b> · él <b>'+b+'</b></span><b class="'+(d>0?"gu":d<0?"gd":"ge")+'">'+(d>0?"▲ +"+d:d<0?"▼ "+d:"■ 0")+'</b></div>'}
+function vsBox(){var R=P.rv,t=[];if(R.md>P.m)t.push("Tiene "+(R.md-P.m)+" medallas más que vos");if(R.sn>(P.spn||0))t.push("Tiene "+(R.sn-(P.spn||0))+" sponsors más");if(R.m>ovr())t.push("Te saca "+(R.m-ovr())+" puntos de media");
+return'<p class="day" style="margin:14px 0 4px">⚔️ Tu rival: '+R.n+' · '+R.k+'</p><div class="ledger">'+vr("Media",ovr(),R.m)+vr("Medallas",P.m,R.md)+vr("Sponsors",P.spn||0,R.sn)+vr("Duelos",R.w,R.l)+'</div>'+(t.length?'<p class="m">😤 '+t.join(". ")+'.</p>':'<p class="m">😎 Por ahora le llevás ventaja en todo.</p>')}
+function news(m,d){var R=P.rv,hl=[R.m>ovr()?R.n+" sigue por delante: media "+R.m+" contra "+ovr()+" de "+P.n:P.n+" ya superó a "+R.n+" en media ("+ovr()+" a "+R.m+")"];
+if(m>=3)hl.push("Temporada soñada para "+P.n+" en "+P.club);else if(m==0)hl.push("Temporada sin medallas: la prensa pide cambios en "+P.club);
+if(d>=8)hl.push("Salto de nivel: "+P.n+" mejoró "+d+" puntos de media");else if(d<0)hl.push("Preocupa el bajón de "+P.n+": perdió "+(-d)+" puntos de media");
+return'<div class="news"><div class="day">📰 '+pk(PR,1)[0]+' · Titulares de la temporada</div>'+hl.map(function(x){return'<div class="hl">'+x+'</div>'}).join("")+'<div class="vs">Fama: '+P.st.fa+' · Sponsors: '+(P.spn||0)+'</div></div>'}
+var FL={Argentina:"🇦🇷",Brasil:"🇧🇷",Chile:"🇨🇱",Uruguay:"🇺🇾","España":"🇪🇸",Italia:"🇮🇹",Francia:"🇫🇷",Alemania:"🇩🇪","Estados Unidos":"🇺🇸",Australia:"🇦🇺","Reino Unido":"🇬🇧","Hungría":"🇭🇺"};
+var WORLD={Brasil:{"São Paulo":["Esporte Clube Pinheiros"],"Rio de Janeiro":["Clube de Regatas do Flamengo","Fluminense Football Club"],"Belo Horizonte":["Minas Tênis Clube"],"Porto Alegre":["Grêmio Náutico União"]},
+Chile:{Santiago:["Stade Français de Santiago","Club Deportivo Palestino","Club Deportivo Universidad Católica"],"Concepción":["Club Deportivo Universidad de Concepción"]},
+Uruguay:{Montevideo:["Club Neptuno","Club Biguá","Club Nacional de Football"]},
+"España":{Barcelona:["Club Natació Barcelona","Club Natació Sant Andreu"],Sabadell:["Club Natació Sabadell"],Madrid:["Real Canoe Natación Club"],"Las Palmas":["Club Natación Metropole"],Terrassa:["Club Natació Terrassa"]},
+Italia:{Roma:["Circolo Canottieri Aniene"],"Nápoles":["Circolo Nautico Posillipo"]},
+Francia:{"Marsella":["Cercle des Nageurs de Marseille"],"París":["Racing Club de France"],Mulhouse:["Mulhouse Olympic Natation"],Toulouse:["Les Dauphins du TOEC"],Niza:["Olympic Nice Natation"]},
+Alemania:{"Berlín":["SG Neukölln Berlin"],"Fráncfort":["SG Frankfurt"],Essen:["SG Essen"],"Würzburg":["SV Würzburg 05"]},
+"Estados Unidos":{Berkeley:["Cal Aquatics"],Jacksonville:["Bolles School Sharks"],"Mission Viejo":["Mission Viejo Nadadores"],Austin:["Longhorn Aquatics"],"Los Ángeles":["Trojan Swim Club"],"Ann Arbor":["Club Wolverine"]},
+Australia:{Brisbane:["St Peters Western"]},
+"Reino Unido":{"Mánchester":["City of Manchester Aquatics"],Plymouth:["Plymouth Leander"]},
+"Hungría":{Budapest:["Újpesti TE","BVSC Budapest"]}};
+var RCL={"Núñez":["Club Atlético River Plate","Club Ciudad de Buenos Aires"],Palermo:["Gimnasia y Esgrima de Buenos Aires (GEBA)"],Belgrano:["Belgrano Athletic Club"],"La Boca":["Club Atlético Boca Juniors"],"San Isidro":["Club Atlético San Isidro (CASI)"],Tigre:["Club Hacoaj"]};
+var LA=["Sudamericano Juvenil","Campeonato Sudamericano","Juegos Panamericanos"],EU=["Campeonato Europeo Junior","Campeonato Europeo","Campeonato Europeo"];
+var CONT={Argentina:LA,Brasil:LA,Chile:LA,Uruguay:LA,"Estados Unidos":["Campeonato Panamericano Juvenil","Campeonato Panamericano","Juegos Panamericanos"],"España":EU,Italia:EU,Francia:EU,Alemania:EU,"Hungría":EU,"Reino Unido":EU,Australia:["Campeonato Pan Pacífico Junior","Campeonato Pan Pacífico","Juegos de la Mancomunidad"]};
+var NATW={Brasil:"Troféu Brasil de Natação",Chile:"Campeonato Nacional Absoluto de Chile",Uruguay:"Campeonato Uruguayo Absoluto","España":"Campeonato de España Absoluto",Italia:"Campionati Italiani Assoluti",Francia:"Championnats de France Élite",Alemania:"Deutsche Meisterschaften","Estados Unidos":"U.S. Nationals",Australia:"Campeonato Australiano de Natación","Reino Unido":"British Swimming Championships","Hungría":"Campeonato Nacional de Hungría"};
+var CB={Brasil:[{rap:4},"Brasil: escuela de velocistas (+4 Rapidez)"],Chile:[{res:4},"Chile: frío y altura (+4 Resistencia)"],Uruguay:[{con:4},"Uruguay: un club chico donde todos se conocen (+4 Confianza)"],"España":[{ela:4},"España: gran formación técnica (+4 Elasticidad)"],Italia:[{des:4},"Italia: escuela de deslizamiento (+4 Deslizamiento)"],Francia:[{ela:4},"Francia: tradición de natación (+4 Elasticidad)"],Alemania:[{fue:4},"Alemania: preparación física exigente (+4 Fuerza)"],"Estados Unidos":[{fue:4,rap:2},"Estados Unidos: sistema universitario (+4 Fuerza, +2 Rapidez)"],Australia:[{res:4},"Australia: cultura de agua (+4 Resistencia)"],"Reino Unido":[{con:4},"Reino Unido: alto rendimiento (+4 Confianza)"],"Hungría":[{des:4},"Hungría: gran tradición acuática (+4 Deslizamiento)"]};
+var RNM=["Lucas","Tomás","Joaquín","Bruno","Franco","Mateo","Nicolás","Agustín","Facundo","Santiago","Bautista","Thiago","Lautaro","Ramiro"],RNF=["Martina","Camila","Valentina","Sofía","Julieta","Agustina","Lola","Milagros","Delfina","Josefina","Catalina","Abril","Pilar","Renata"];
+var RVNM=["Santiago Ferreyra","Ignacio Peralta","Federico Domínguez","Matías Giménez"],RVNF=["Valentina Acosta","Camila Rojas","Lucía Benítez","Julieta Sosa"];
+var TEAMS=["Equipo Náutico","Equipo Regatas","Equipo Universitario","Equipo Municipal","Equipo Atlético","Equipo Gimnasia","Equipo Unión","Equipo Alianza"];
+var CAB=["Entrar al agua con el pie derecho","Usar la gorra de la suerte","Tomar mate antes de la carrera","Persignarme antes de la salida","Escuchar siempre la misma canción","Tocar el agua tres veces","Llevar la remera del club abajo del buzo","Saludar a mi familia antes de salir"];
+var RN=["Martina","Lucas","Camila","Joaquín","Valentina","Tomás","Sofía","Bruno","Julieta","Franco","Agustina","Mateo","Lola","Nicolás"];
+var TR=["Pasan tres semanas de entrenamiento…","Pasan los días en el club…","Llega el fin de semana…","Pasa un mes de rutina…"];
+var P,S,app=document.getElementById("app"),hud=document.getElementById("hud"),timer;
+function cl(v){return Math.max(0,Math.min(100,v))}
+function pk(a,n){return a.slice().sort(function(){return Math.random()-.5}).slice(0,n)}
+function chips(c){var h='<div class="ch">';for(var s in c)h+=s=="rv"?'<span class="c dn">😠 Tu rival se motiva</span>':'<span class="c '+(c[s]>0?'up':'dn')+'">'+(c[s]>0?'+':'')+c[s]+' '+N[s]+'</span>';return h+'</div>'}
+function cat(a){return a<12?"Infantiles":a<14?"Menores":a<16?"Cadetes":a<19?"Juveniles":"Mayores"}
+function bars(){if(!P)return;hud.style.display="";var s=P.st,o=ovr(),cls=(P.pm!==undefined&&o!=P.pm)?" bump":"";P.pm=o;
+var h='<div class="box"><div class="hh"><div class="mdb'+cls+'"><small>MEDIA</small><b>'+o+'</b></div><div class="hi"><div class="day">'+P.n+' · '+P.city+'</div><div class="day">'+P.age+' años · '+cat(P.age)+'</div><div class="r en big2"><span>Energía</span><div class="t"><i style="width:'+s.en+'%"></i></div><b>'+s.en+'</b></div></div></div><div class="sg">';
+K.forEach(function(k){h+='<div class="sc"><span>'+N[k]+'</span><b>'+s[k]+'</b><div class="t"><i style="width:'+s[k]+'%"></i></div></div>'});hud.innerHTML=h+'</div></div>'}
+var ARG={"Ciudad de Buenos Aires":{"Núñez":["Club Atlético River Plate","Club Atlético Obras Sanitarias","Club Ciudad de Buenos Aires"],Liniers:["Club Atlético Vélez Sarsfield"],Boedo:["Club Atlético San Lorenzo de Almagro"],Mataderos:["Club Atlético Nueva Chicago"],Palermo:["Gimnasia y Esgrima de Buenos Aires (GEBA)"],"La Boca":["Club Atlético Boca Juniors"],Belgrano:["Belgrano Athletic Club"],"Villa Luro":["Club Amigos de Villa Luro"]},
+"Buenos Aires":{"Mar del Plata":["Club Atlético Kimberley","Club Atlantis"],"Bahía Blanca":["Club Olimpo","Uno Bahía Club"],"La Plata":["Estudiantes de La Plata","Club Olimpo (La Plata)"],Tandil:["Escualo Tandil"],Necochea:["Club Huracán de Necochea"],"Zárate":["Club Náutico Zárate"],"San Pedro":["Club Náutico San Pedro"],"Villa Ballester":["Club Sportivo Villa Ballester"],Avellaneda:["Club Atlético Independiente"],Quilmes:["Quilmes Atlético Club"],"San Isidro":["Club Atlético San Isidro (CASI)","Municipalidad de San Isidro"],Tigre:["Club Hacoaj"],Chivilcoy:["Club Atlético Independiente de Chivilcoy"],"San Nicolás":["Club Belgrano de San Nicolás"],"Villa Ramallo":["Club Los Andes de Villa Ramallo","Club Náutico y Pescadores de Ramallo"],Balcarce:["Club Racing de Balcarce"],"Mar Chiquita":["Equipo Mar Chiquita Coronel Vidal","Equipo Mar Chiquita Santa Clara"],"Lomas de Zamora":["Municipio de Lomas de Zamora"],"Vicente López":["Municipalidad de Vicente López"]},
+"Córdoba":{"Córdoba":["Club Universitario de Córdoba","Jockey Club Córdoba","Club Municipalidad de Córdoba"],"Río Cuarto":["Centro Deportivo Nado Río Cuarto"],Leones:["Club Leones de Leones"],"Marcos Juárez":["Club San Martín de Marcos Juárez"]},
+"Santa Fe":{Rosario:["Echesortu Football Club","Club Atlético Provincial","Club de Regatas Rosario","Sociedad Tiro Suizo Rosario","Club Atlético Central Córdoba","Gimnasia y Esgrima de Rosario"],"Santa Fe":["Club Atlético Unión","Gimnasia y Esgrima de Santa Fe","Club Regatas Santa Fe"],Esperanza:["Lawn Tennis Club Esperancino"],Sunchales:["Club Atlético Unión de Sunchales"],"San Lorenzo":["Red Star Lawn Tennis Club"],"Las Parejas":["Sportivo Atlético Club Las Parejas"]},
+"Entre Ríos":{"Paraná":["Paraná Rowing Club","Atlético Echagüe Club"],"Concepción del Uruguay":["Club Regatas Uruguay"],Concordia:["Club Salto Grande"],"Chajarí":["Club Atlético Vélez Sarsfield de Chajarí"]},
+Mendoza:{Mendoza:["Club Mendoza de Regatas"]},"San Juan":{"San Juan":["Club Ausonia"]},Salta:{Salta:["Gimnasia y Tiro de Salta"]},
+"Neuquén":{"Neuquén":["Club Alta Barda","Club YPF Neuquén"],"San Martín de los Andes":["Vikelas San Martín de los Andes"]},
+"Río Negro":{Bariloche:["Club Nahuel Huapi"],Cipolletti:["Club Cipolletti"],"General Roca":["Club Deportivo Roca"]},
+Chubut:{Trelew:["Natatorio Municipal de Trelew"],Esquel:["Escuela Municipal de Natación de Esquel"]},
+Corrientes:{Corrientes:["Club de Regatas Corrientes","Corrientes Tennis Club","Club San Martín de Corrientes"]},Chaco:{Resistencia:["Club Regatas de Resistencia"]},Misiones:{Posadas:["ACADAP Natación Posadas"]},
+"La Rioja":{"La Rioja":["Asociación Riojana de Natación (ARIN)"]},"Tucumán":{"San Miguel de Tucumán":["Federación Tucumana de Natación (FTN)"]},Jujuy:{"San Salvador de Jujuy":["Federación Jujeña de Natación (FEJUNA)"]},"Santiago del Estero":{"Santiago del Estero":["Asociación Santiagueña de Natación (FESADA)"]},"San Luis":{"San Luis":["Federación Sanluiseña de Deportes Acuáticos (FESDA)"]},"Santa Cruz":{"Río Gallegos":["Federación Santacruceña de Natación (FESANADA)"]},"La Pampa":{"Santa Rosa":["Dirección de Deportes de La Pampa"]},Catamarca:{"San Fernando del Valle de Catamarca":["Asociación Catamarqueña de Natación"]}};
+var CT={};for(var pp in ARG)CT[pp]=Object.keys(ARG[pp]);
+var CFG={c:{s:16,ns:4,b:10},m:{s:14,ns:5,b:5},l:{s:12,ns:7,b:0}},SQ={c:["ev","mini","prov"],m:["ev","mini","mor","prov"],l:["ev","vis","mini","mor","prov"]},MD="m";
+function selMode(m){MD=m;["c","m","l"].forEach(function(k){document.getElementById("t"+k).className="tc"+(k==m?" on":"")})}
+function il(a){for(var k=a;k<a+P.step;k++){if(k==17||k==19||k==21)return CONT[P.ctry][(k-17)/2];if(INT[k])return INT[k]}}
+function clubs(c){return["Club Atlético "+c,"Náutico "+c,"Gimnasia y Esgrima de "+c,"Club Municipal "+c,"Regatas "+c,"Club Social y Deportivo "+c,"Sociedad Sportiva "+c,"Unión Deportiva "+c,"Club Universitario de "+c,"Rowing Club "+c,"Yacht Club "+c,"Club Ferrocarril "+c,"Centro Deportivo "+c,"Club Alianza "+c]}
+function reg(p){for(var r in RG)if(RG[r].indexOf(p)>=0)return r}
+function ovr(){var t=0;K.forEach(function(k){t+=P.st[k]});return Math.round(t/K.length)}
+function val(i){return document.getElementById(i).value}
+function fillP(){var co=val("co");document.getElementById("rp").style.display=co=="Argentina"?"":"none";fillC()}
+function fillC(){var co=val("co"),o="";(co=="Argentina"?CT[val("pv")]:Object.keys(WORLD[co])).forEach(function(c){o+="<option>"+c+"</option>"});document.getElementById("ct").innerHTML=o;fillK()}
+function fillK(){var o="";clubsOf(val("co"),val("ct")).forEach(function(k){o+="<option>"+k+"</option>"});document.getElementById("kb").innerHTML=o}
+function clubsOf(co,ci){if(co!="Argentina")return WORLD[co][ci];for(var p in ARG)if(ARG[p][ci])return ARG[p][ci]}
+function rbo(co,pv){return co=="Argentina"?RB[reg(pv)]:CB[co]}
+function randPlace(){var co=pk(["Argentina"].concat(Object.keys(WORLD)),1)[0],pv,ci;if(co=="Argentina"){pv=pk(Object.keys(CT),1)[0];ci=pk(CT[pv],1)[0]}else{pv=co;ci=pk(Object.keys(WORLD[co]),1)[0]}return{co:co,pv:pv,ci:ci,kb:pk(clubsOf(co,ci),1)[0]}}
+function provName(){return P.ctry=="Argentina"?"Provincial de Natación ("+P.prov+")":"Campeonato Regional de "+P.city}
+function natName(a){var c=cat(a);return P.ctry=="Argentina"?NAT[c]:c=="Mayores"?NATW[P.ctry]:"Campeonato Nacional de Edades ("+P.ctry+")"}
+function setTheme(t){var r=document.documentElement;if(t=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t)}
+function menu(){var m=document.getElementById("mp");if(m.style.display=="block"){m.style.display="none";return}
+m.innerHTML='<div class="day">Menú</div><p class="m" style="margin:6px 0">Apariencia</p><div class="two" style="gap:8px"><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;light&quot;)">☀️ Claro</button><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;dark&quot;)">🌙 Oscuro</button><button class="opt" style="margin:0;text-align:center" onclick="setTheme(&quot;auto&quot;)">🔄 Auto</button></div>'+(P?'<p class="m">Club: <b>'+P.club+'</b> ('+P.city+', '+P.prov+')<br>Media actual: <b>'+ovr()+'</b> · Medallas: <b>'+P.m+'</b></p>':"")+'<button class="opt" onclick="setup();menu()">🔁 Reiniciar carrera</button><button class="go" onclick="menu()">Cerrar</button>';m.style.display="block"}
+function setup(){P=null;hud.innerHTML="";var o="",p="";for(var r in RG)RG[r].forEach(function(x){if(ARG[x])o+="<option>"+x+"</option>"});["Argentina"].concat(Object.keys(WORLD)).forEach(function(c){p+='<option value="'+c+'">'+FL[c]+" "+c+"</option>"});
+app.innerHTML='<div class="box"><h1>🏊 Armá tu nadador</h1><p class="m">Elegí tu nombre, tu sexo, tu país y tu club. Después elegís cuánto querés jugar y cómo se definen las carreras.</p><label>Tu nombre<input id="nm" maxlength="14" value="Nadador"></label><label>Sexo<select id="sx"><option value="m">Masculino 🚹</option><option value="f">Femenino 🚺</option></select></label><label>País<select id="co" onchange="fillP()">'+p+'</select></label><div id="rp"><label>Provincia<select id="pv" onchange="fillC()">'+o+'</select></label></div><label>Ciudad o barrio<select id="ct" onchange="fillK()"></select></label><label>Club<select id="kb"></select></label><p class="m">Argentina usa las categorías y torneos de la CADDA. Los clubes argentinos salen de la lista oficial de la CADDA (en algunas provincias aparece la federación o el equipo municipal) y los de otros países son clubes reales de natación. Las carreras individuales son por sexo, y en los torneos grandes hay relevos mixtos.</p><button class="go" onclick="conf()">Confirmar</button></div>';fillP()}
+function conf(){var co=val("co");window.PF={n:val("nm")||"Nadador",sx:val("sx"),co:co,p:co=="Argentina"?val("pv"):co,c:val("ct"),k:val("kb")};
+app.innerHTML='<div class="box"><div class="day">'+PF.n+' '+(PF.sx=="f"?"🚺":"🚹")+' · '+PF.k+' · '+PF.c+', '+PF.co+'</div><h1>⏱ Elegí cuánto querés jugar</h1><div class="tcs"><button class="tc" onclick="tmode(&quot;c&quot;)"><b>⚡ Rápida</b><span>2 a 5 minutos</span><small>4 temporadas</small></button><button class="tc" onclick="tmode(&quot;m&quot;)"><b>🏊 Normal</b><span>5 a 10 minutos</span><small>5 temporadas</small></button><button class="tc" onclick="tmode(&quot;l&quot;)"><b>🏆 Completa</b><span>10 a 15 minutos</span><small>7 temporadas</small></button></div><button class="opt" onclick="setup()">← Cambiar mis datos</button></div>'}
+function tmode(md){window.TMD=md;app.innerHTML='<div class="box"><div class="day">'+PF.n+' · '+PF.k+'</div><h1>🎲 ¿Cómo se definen las carreras?</h1><div class="tcs"><button class="tc" onclick="begin(TMD,&quot;c&quot;)"><b>🍀 Cábala</b><span>Todo por suerte</span><small>Elegís un ritual y pesan tu nivel y la fortuna. Más rápido.</small></button><button class="tc" onclick="begin(TMD,&quot;m&quot;)"><b>🎮 Minijuegos</b><span>Todo con habilidad</span><small>Nadás vos con los controles y jugás minijuegos antes de cada carrera.</small></button><button class="tc" onclick="begin(TMD,&quot;h&quot;)"><b>⚖️ Mitad y mitad</b><span>Suerte y habilidad</span><small>Una carrera se define por cábala y la otra con minijuego.</small></button></div><button class="opt" onclick="conf()">← Volver</button></div>'}
+function begin(md,pl){var g=CFG[md],co=PF.co,p=PF.p,b=rbo(co,p);
+P={n:PF.n,sex:PF.sx,ctry:co,prov:p,city:PF.c,club:PF.k,mode:md,play:pl,rc:0,idx:0,ns:g.ns,step:3,age:g.s,start:g.s,end:g.s+3*g.ns-1,st:{en:75,ela:50+g.b,des:50+g.b,fue:50+g.b,rap:50+g.b,res:50+g.b,con:50+g.b,fa:10},spn:0,aw:[],al:[],ac:[],m:0,g:0,s2:0,b:0,t:0,sp:0,ps:0,ws:0,np:0,rj:0,mk:0,lp:0,sel:false,lr:0,beca:false,u:{}};
+for(var k in b[0])P.st[k]=cl(P.st[k]+b[0][k]);
+var rp=randPlace();P.rv={n:pk(P.sex=="f"?RVNF:RVNM,1)[0],k:rp.kb,c:rp.ci,p:rp.pv,m:ovr()+8,md:1,sn:1,w:0,l:0};
+bars();app.innerHTML='<div class="box"><h1>'+P.club+'</h1><p>'+P.city+', '+P.prov+'. '+b[1]+'.</p><div class="news"><div class="day">📰 Prensa</div><div class="hl">Aparece un rival: '+P.rv.n+' ('+P.rv.k+', '+P.rv.c+'). Ya tiene más media y más medallas que vos.</div></div><button class="go" onclick="season()">Primera temporada</button></div>'}
+function trans(cb){app.innerHTML='<div class="box"><p class="q">⏳ '+pk(TR,1)[0]+'</p><div class="pbar"><i id="pb"></i></div></div>';
+setTimeout(function(){var e=document.getElementById("pb");if(e)e.style.width="100%"},40);timer=setTimeout(cb,1500)}
+function season(){var a=P.age,sn={},m0=ovr();K.forEach(function(k){sn[k]=P.st[k]});P.st.en=Math.min(100,75+3*(P.spn||0));if(P.idx)K.forEach(function(k){if(k!="con")P.st[k]=cl(P.st[k]+P.step*2)});
+S={i:-1,seq:SQ[P.mode].slice(),mb:0,pool:[],res:[],ach:[],na:[],m0:m0,s0:sn};if(P.idx%2&&P.mode!="c")S.seq.splice(1,0,"trivia");if(P.idx%2==1&&P.mode!="c")S.seq.unshift("trf");if(P.mode!="c"||P.idx%2)S.seq.splice(S.seq.indexOf("mini"),0,"press");if(P.play=="c")S.seq=S.seq.filter(function(x){return x!="mini"});S.pool.push(nw(evp(),"e"));
+if(P.idx){var R=P.rv;R.m+=P.step*2+Math.round(Math.random()*4-1)+(ovr()>R.m+3?2:0);R.md+=Math.round(Math.random()*2+(R.m>ovr()?1:0));if(P.idx%2==0)R.sn++}
+bars();
+var cal="Provincial de "+P.prov+(a>=10?", "+NAT[cat(a)]:"");
+app.innerHTML='<div class="box"><div class="day">Temporada · '+a+' años</div><h1>Categoría '+cat(a)+'</h1><p>Esta temporada apuntás al <b>'+provName()+'</b> y, si clasificás entre los 4 primeros, al <b>'+natName(a)+'</b>.'+(il(a)&&P.sel?' Como estás en la Selección, también te espera el <b>'+il(a)+'</b>.':'')+'</p><button class="go" onclick="nxt()">Seguir</button></div>'}
+function nxt(){S.i++;if(S.i>=S.seq.length){endSeason();return}trans(step)}
+function step(){var t=S.seq[S.i];
+if(t=="ev")evt(S.pool.shift(),"Entrenamiento");else if(t=="vis")evt(nw(V,"v"),"Víspera");else if(t=="mor")evt(nw(M,"m"),"Día de carrera");else if(t=="mini")mini();
+else if(t=="trivia")trivia();else if(t=="trf")trf();else if(t=="call")callq();else if(t=="press")press();else go(t)}
+function evt(e,l){var h='<div class="box"><div class="day">'+P.age+' años · '+l+'</div><p class="q">'+e[0]+'</p>';
+e[1].forEach(function(o,k){h+='<button class="opt" onclick="pick('+k+')">'+o[0]+chips(o[1])+'</button>'});
+window.CE=e;app.innerHTML=h+'</div>';scrollTo(0,0)}
+function apply(c){var n=0;for(var s in c){if(s=="rv")P.rv.m+=c[s];else{P.st[s]=cl(P.st[s]+c[s]);n+=c[s]}}bars();return n}
+function fb(t,c,n){var b=n>=6?"✨ ¡Muy buena decisión!":n<=-6?"😬 Se te complicó":"👍 Decisión pareja";
+app.innerHTML='<div class="box"><p class="m">'+t+'</p><div class="ban">'+b+'</div><div class="pop">'+chips(c)+'</div><button class="go" onclick="nxt()">Seguir</button></div>'}
+function pick(k){var o=window.CE[1][k];fb(o[0],o[1],apply(o[1]))}
+function trivia(){var q=nw(Z,"z"),o=pk(q[1].map(function(t,k){return{t:t,ok:k==q[2]}}),q[1].length),h='<div class="box"><div class="day">Charla técnica · pregunta de reglamento</div><p class="q">'+q[0]+'</p>';
+o.forEach(function(x){h+='<button class="opt" onclick="ans('+(x.ok?1:0)+')">'+x.t+'</button>'});app.innerHTML=h+'</div>'}
+function ans(ok){var c=ok?{con:5,des:2}:{con:-3};var n=apply(c);fb(ok?"¡Respuesta correcta!":"Respuesta incorrecta. Aprendés para la próxima.",c,ok?8:-6)}
+function addIntl(){var a=P.age;if(P.sel&&il(a)&&S.seq.indexOf("intl")<0)S.seq.push("vis","mor","intl")}
+function go(kind){var a=P.age,lv=34+(a-10)*2.04,nm,L;
+if(kind=="prov"){nm=provName();L=lv}
+else if(kind=="nat"){nm=natName(a);L=lv+7}else if(kind=="mixta"){nm="Relevo mixto 4x100 "+(S.mx==1?"combinado":"libre");L=lv+9}else{nm=il(a);L=lv+16}
+window.TAG=kind=="mixta"?"👫 MIXTA (relevo)":P.sex=="f"?"🚺 Individual femenino":"🚹 Individual masculino";
+(lk()?raceL:race)(nm,L,function(p,rv,ti){bars();P.lr=p;var med=p==1?"🥇":p==2?"🥈":p==3?"🥉":"";
+if(p<=3){P.m++;P.aw.push(med+" "+nm+" ("+a+" años)")}rec(p,kind,nm,ti);if(kind=="intl"){if(nm=="Juegos Olímpicos")S.mx=1;if(P.mode!="c")S.seq.push("mixta")}
+if(kind=="prov"){if(p<=4)S.seq.push("mor","nat");else addIntl()}
+if(kind=="nat"){if(p<=3&&a>=16&&!P.beca){P.beca=true;P.aw.push("💰 Beca ENARD (a los "+a+")")}
+if(p<=3)P.np++;if(a>=16&&P.mode!="c")S.seq.push("mixta");if(P.np>=2&&!P.sel&&a>=15&&P.rj<3&&S.seq.indexOf("call")<0)S.seq.push("call");else addIntl()}
+var b=p==1?"🏆 ¡PRIMERO!":p<=3?"¡Subiste al podio!":p<=4?"Clasificaste por poco":p<=8?"Terminaste "+p+"º":"";
+var h='<div class="box"><div class="day">'+nm+' · '+TAG+'</div><div class="ban">'+b+' '+med+'</div><p style="text-align:center">Posición final: <b>'+p+'º</b></p>'+ti+riv(p,rv,nm)+achH();
+rv.forEach(function(x,k){h+='<div class="row'+(x.me?' me':'')+'"><span>'+(k+1)+'. '+(x.rv?"⚔️ ":"")+x.n+'</span></div>'});
+if(kind=="prov"&&p>4)h+='<p class="m">No clasificaste al nacional. Seguís entrenando para el año que viene.</p>';
+app.innerHTML=h+'<button class="go" onclick="nxt()">Seguir</button></div>';scrollTo(0,0)},kind=="mixta")}
+function mh(t,d){return'<div class="box"><div class="day">Minijuego</div><p class="q">'+t+'</p><p class="m">'+d+'</p>'}
+function mend(sc,t){app.onclick=null;S.mb=sc-.5;var c=sc>=.7?{rap:2,con:5}:sc>=.4?{con:1}:{con:-4};var n=apply(c);
+fb(t+" Rendimiento: "+Math.round(sc*100)+"%. "+(sc>=.7?"Llegás afilado a la carrera.":sc<.4?"Te vas a sentir torpe en el agua.":"Quedaste parejo."),c,sc>=.7?8:sc>=.4?0:-6)}
+function ready(t,d,f){app.innerHTML='<div class="box"><div class="day">Minijuego</div><h1>'+t+'</h1><p>'+d+'</p><button class="go" id="rd">✅ ¡Estoy listo!</button></div>';
+document.getElementById("rd").onclick=function(){app.innerHTML='<div class="box"><div class="cdn pop2">¡OK!</div></div>';setTimeout(f,700)}}
+function mini(){var g=nw(MG,"g");ready(g[1],g[2],g[0])}
+var FD=[["🍝 Pasta con pollo",1],["🍟 Papas fritas con gaseosa",0],["🍌 Banana",1],["🍔 Hamburguesa doble",0],["🥣 Avena con fruta",1],["🍰 Torta con crema",0],["🥤 Agua o isotónica",1],["🌭 Panchos con mayonesa",0]];
+var TQ=[["En crol, ¿qué error te frena más?",["Levantar la cabeza para mirar adelante","Mirar al fondo","Rotar el cuerpo"],0],["En pecho, ¿cuál es un error típico?",["Patada de tijera","Patada de rana","Deslizarse tras la patada"],0],["En espalda, ¿qué conviene?",["Cabeza quieta y cadera alta","Cabeza moviéndose","Cadera hundida"],0],["En mariposa, ¿cómo va la patada?",["De delfín, con las piernas juntas","Alternada como en crol","De rana"],0],["Antes de un viraje, ¿qué ayuda?",["Calcular la distancia a la pared","Frenar para no chocar","Cerrar los ojos"],0],["Para deslizar mejor tras la salida conviene...",["Cuerpo alineado y brazos estirados","Cuerpo encogido","Brazos abiertos"],0]];
+function qz(t,d,Q,n){var qs=pk(Q,n),j=0,ok=0;function r(){if(j>=n){mend(ok/n,t+".");return}var o=qs[j],op=pk(o[1].map(function(x,k){return{t:x,k:k}}),o[1].length);
+app.innerHTML=mh(t,d+" ("+(j+1)+" de "+n+")")+'<p class="q">'+o[0]+'</p>'+op.map(function(x){return'<button class="opt" data-k="'+x.k+'">'+x.t+'</button>'}).join("")+'</div>';
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;app.onclick=null;if(+k==o[2])ok++;j++;r()}}r()}
+function mg5(){var n=0,hit=0,tg,t0=0,iv;function round(){tg=4+Math.floor(Math.random()*5);document.getElementById("mi").textContent="Apnea "+(n+1)+" de 3 · objetivo: "+tg+" s";document.getElementById("cl").textContent="0.0"}
+app.innerHTML=mh("Apnea controlada","Mantené apretado el botón y soltalo justo cuando pasen los segundos objetivo (±0,6 s). El reloj se esconde a la mitad.")+'<div class="big" id="cl">0.0</div><p class="q" id="mi"></p><button class="tap" id="hb">🫁 Mantené apretado</button></div>';round();var b=document.getElementById("hb");
+b.addEventListener("pointerdown",function(e){e.preventDefault();t0=Date.now();iv=setInterval(function(){var d=(Date.now()-t0)/1000,c=document.getElementById("cl");if(c)c.textContent=d<tg*.5?d.toFixed(1):"…"},50)});
+function up(){if(!t0)return;clearInterval(iv);var d=(Date.now()-t0)/1000;t0=0;if(Math.abs(d-tg)<=.6)hit++;n++;if(n>=3){mend(hit/3,"Apnea controlada.");return}round()}
+b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up)}
+function mg6(){var C=["🔥 Calentamiento","🏊 Técnica","💪 Series fuertes","🧘 Soltura"],o=pk(C,4),j=0,ok=0;
+app.innerHTML=mh("Armá el entrenamiento","Tocá las partes de la sesión en el orden correcto, de la primera a la última.")+o.map(function(t){return'<button class="opt" data-k="'+C.indexOf(t)+'">'+t+'</button>'}).join("")+'<p class="q" id="mi">Paso 1</p></div>';
+app.onclick=function(ev){var e=ev.target,k=e.getAttribute("data-k");if(k===null||e.disabled)return;e.disabled=true;e.style.opacity=.4;if(+k==j)ok++;j++;if(j>=4){app.onclick=null;mend(ok/4,"Armaste la sesión.")}else document.getElementById("mi").textContent="Paso "+(j+1)}}
+function mg7(){var q=pk(FD,6),j=0,ok=0;function r(){if(j>=6){app.onclick=null;mend(ok/6,"Alimentación.");return}
+app.innerHTML=mh("¿Qué comer antes de competir?","¿Conviene o no? ("+(j+1)+" de 6)")+'<div class="big">'+q[j][0]+'</div><div class="two"><button class="tap pad" data-k="1" style="background:var(--good)">✅ SÍ</button><button class="tap pad" data-k="0" style="background:var(--bad)">❌ NO</button></div></div>';
+app.onclick=function(ev){var b=ev.target.closest("button"),k=b&&b.getAttribute("data-k");if(k===null||!b)return;if(+k==q[j][1])ok++;j++;r()}}r()}
+function mg8(){var bt=640-Math.min(160,(P.age-10)*8),t0=Date.now()+800,errs=[];
+app.innerHTML=mh("Ritmo de pataleo","Mirá los 4 pulsos de la luz. Después la luz desaparece y tenés que seguir el mismo ritmo con 8 toques.")+'<div class="big" id="pl">…</div><button class="tap" id="rb">🦶 ¡Al ritmo!</button></div>';
+var iv=setInterval(function(){var e=document.getElementById("pl");if(!e){clearInterval(iv);return}var el=Date.now()-t0;e.textContent=el<0?"…":el<bt*4?(el%bt<140?"🟡":"⚪"):"🎵 ¡Seguí!"},40);
+document.getElementById("rb").addEventListener("pointerdown",function(ev){ev.preventDefault();var el=Date.now()-t0;if(el<bt*4)return;var m=el%bt;errs.push(Math.min(m,bt-m));if(errs.length>=8){clearInterval(iv);var av=errs.reduce(function(a,b){return a+b},0)/8;mend(Math.max(0,1-av/(bt*.35)),"Ritmo de pataleo.")}})}
+function mg9(){var n=5+Math.floor(Math.random()*7),i=0;app.innerHTML=mh("Contá las brazadas","Mirá cuántas brazadas hace el nadador y contalas.")+'<div class="big" id="bz">🌊</div></div>';
+var iv=setInterval(function(){var e=document.getElementById("bz");if(!e){clearInterval(iv);return}
+if(i<n){e.textContent="💦";setTimeout(function(){var f=document.getElementById("bz");if(f)f.textContent="🌊"},200);i++}
+else{clearInterval(iv);var op=pk([n,n+1,n-1],3);app.innerHTML=mh("Contá las brazadas","¿Cuántas brazadas fueron?")+op.map(function(x){return'<button class="opt" data-k="'+x+'">'+x+'</button>'}).join("")+'</div>';
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;app.onclick=null;mend(+k==n?1:0,"Contaste las brazadas.")}}},520)}
+function mg10(){qz("Detectá el error de técnica","Elegí la respuesta correcta.",TQ,3)}
+function mg11(){qz("Reglamento relámpago","Preguntas del reglamento.",Z,3)}
+function mg12(){var A=["⬅️","⬆️","➡️","⬇️"],n=0,ok=0,cur,tm;
+app.innerHTML=mh("Orientación en aguas abiertas","Tocá la flecha igual a la que ves. 10 rondas, con poco tiempo.")+'<div class="big" id="ar"></div><div class="grid" style="grid-template-columns:repeat(4,1fr)">'+A.map(function(a,k){return'<button class="cell" data-k="'+k+'">'+a+'</button>'}).join("")+'</div></div>';
+function rd(){clearTimeout(tm);if(n>=10){app.onclick=null;mend(ok/10,"Orientación.");return}cur=Math.floor(Math.random()*4);n++;document.getElementById("ar").textContent=A[cur];tm=setTimeout(rd,Math.max(650,1300-P.age*20))}
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;if(+k==cur){ok++;rd()}};rd()}
+function mg13(){var x=0,n=0,hit=0,sp=1.6+P.age*.04,run=0,iv;
+app.innerHTML=mh("Viraje en la pared","El nadador se acerca a la pared. Tocá cuando esté a punto de llegar, en la zona verde. 4 intentos.")+'<div class="mb"><div class="zn" style="left:84%;width:10%"></div><i id="mk"></i></div><p class="q" id="mi">Intento 1 de 4</p><button class="tap" id="vb">🔄 ¡VIRAR!</button></div>';
+function st2(){x=0;run=1}st2();
+function nx(h){hit+=h;n++;if(n>=4){clearInterval(iv);mend(hit/4,"Viraje.");return}document.getElementById("mi").textContent="Intento "+(n+1)+" de 4 · aciertos: "+hit;setTimeout(st2,500)}
+iv=setInterval(function(){if(!run)return;x+=sp;var e=document.getElementById("mk");if(e)e.style.left=Math.min(x,100)+"%";if(x>=100){run=0;nx(0)}},16);
+document.getElementById("vb").addEventListener("pointerdown",function(){if(!run)return;run=0;nx(x>=84&&x<=94?1:0)})}
+var MG=[[mg1,"Timing de brazada","Una marca se mueve de lado a lado. Tocá cuando pase por la zona verde. 5 intentos."],[mg2,"Memoria de estilos","Memorizá una secuencia de estilos y repetila en orden."],[mg3,"Reflejos en la pileta","Tocá los 🟢 antes de que desaparezcan y evitá los 🔴."],[mg4,"Cuentas de entrenador","Tres cuentas de largos y tiempos, con 8 segundos cada una."],[mg5,"Apnea controlada","Mantené apretado y soltá justo en el tiempo objetivo."],[mg6,"Armá el entrenamiento","Ordená las partes de una sesión de entrenamiento."],[mg7,"¿Qué comer antes de competir?","Decidí rápido qué comidas conviene comer antes de una competencia."],[mg8,"Ritmo de pataleo","Seguí el ritmo de la luz aunque desaparezca."],[mg9,"Contá las brazadas","Contá cuántas brazadas ves."],[mg10,"Detectá el error de técnica","Preguntas de técnica de los cuatro estilos."],[mg11,"Reglamento relámpago","Preguntas de reglamento de natación."],[mg12,"Orientación en aguas abiertas","Tocá la flecha igual a la que ves, rápido."],[mg13,"Viraje en la pared","Viráte justo antes de tocar la pared."]];
+function lk(){if(P.play=="c")return 1;if(P.play=="h"){P.rc=(P.rc||0)+1;return P.rc%2==0}return 0}
+function race(nm,L,cb,mx){ready("🏊 "+nm,(window.TAG||"")+". Controles: A (izquierda), D (derecha) y ESPACIO para respirar. En celular, botones grandes. Alterná A y D sin parar.",function(){race2(nm,L,cb,mx)})}
+function raceL(nm,L,cb,mx){hud.style.display="none";var rit=pk(CAB,3);
+app.innerHTML='<div class="box"><div class="day">'+nm+' · '+(window.TAG||"")+'</div><h1>🍀 A cábala</h1><p>Esta carrera se define por tu nivel y por la suerte. Elegí tu ritual de la buena fortuna:</p>'+rit.map(function(r,k){return'<button class="opt" data-k="'+k+'">'+r+'</button>'}).join("")+'</div>';
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;app.onclick=null;var s=P.st,sk=(s.ela+s.des+s.fue+s.rap+s.res)/5,m=.6+.4*s.en/100,ef=Math.random()*16-5,me=sk*m+(s.con-50)/5+ef+(Math.random()-.5)*14;
+var all=(mx?pk(TEAMS,6):pk(P.sex=="f"?RNF:RNM,6)).map(function(n){return{n:n,s:L+Math.random()*18+(Math.random()-.5)*14}});
+all.push({n:P.rv.n,rv:1,s:L+9+(P.rv.m-ovr())*.6+Math.random()*6+(Math.random()-.5)*14});var mo={n:P.n,me:1,s:me};all.push(mo);all.sort(function(a,b){return b.s-a.s});
+app.innerHTML='<div class="box"><div class="cdn pop2">🎲</div><p class="q" style="text-align:center">'+rit[k]+'… ¡y que sea lo que Dios quiera!</p></div>';
+setTimeout(function(){cb(all.indexOf(mo)+1,all,'<p style="text-align:center">🍀 '+(ef>5?"¡La cábala funcionó!":ef<-1?"La cábala no ayudó esta vez.":"La cábala no cambió demasiado.")+'</p>')},2200)}}
+
+function mg1(){var x=0,d=1,n=0,hit=0,sp=1.5+P.age*.05,zc,zw=Math.max(10,20-(P.age-10)/2);
+function nz(){zc=15+Math.random()*70;var z=document.getElementById("zn");z.style.left=zc-zw/2+"%";z.style.width=zw+"%"}
+app.innerHTML=mh("Timing de brazada","Tocá cuando la marca pase por la zona verde. 5 intentos.")+'<div class="mb"><div id="zn" class="zn"></div><i id="mk"></i></div><p class="q" id="mi">Intento 1 de 5</p><button class="tap" id="mt">¡AHORA!</button></div>';nz();
+var iv=setInterval(function(){x+=d*sp;if(x>100||x<0){d=-d;x=Math.max(0,Math.min(100,x))}var e=document.getElementById("mk");if(e)e.style.left=x+"%"},16);
+document.getElementById("mt").addEventListener("pointerdown",function(){if(Math.abs(x-zc)<=zw/2)hit++;n++;if(n>=5){clearInterval(iv);mend(hit/5,"Timing de brazada.");return}document.getElementById("mi").textContent="Intento "+(n+1)+" de 5 · aciertos: "+hit;nz()})}
+function mg2(){var E=["🦋","🔙","🐸","🏊"],L=4+(P.age>16?2:P.age>12?1:0),sq=[],i;for(i=0;i<L;i++)sq.push(Math.floor(Math.random()*4));
+app.innerHTML=mh("Memoria de estilos","Memorizá el orden. 🦋 mariposa, 🔙 espalda, 🐸 pecho, 🏊 libre.")+'<div class="big" id="sh">'+sq.map(function(k){return E[k]}).join(" ")+'</div><div id="in"></div></div>';
+setTimeout(function(){var ok=0,j=0,h="";document.getElementById("sh").textContent="¿Cuál era el orden?";
+E.forEach(function(e,k){h+='<button class="opt" style="display:inline-block;width:23%;margin-right:1.5%;text-align:center" data-k="'+k+'">'+e+'</button>'});
+var d=document.getElementById("in");d.innerHTML=h;
+d.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;if(+k==sq[j])ok++;j++;document.getElementById("sh").textContent=j+" / "+L;if(j>=L)mend(ok/L,"Memoria de estilos.")}},1800+L*450)}
+function mg3(){var n=0,hit=0,g=0,tr=0,cur=null,i,h="";for(i=0;i<6;i++)h+='<button class="cell" id="c'+i+'"></button>';
+app.innerHTML=mh("Reflejos en la pileta","Tocá los 🟢 antes de que desaparezcan y no toques los 🔴. 12 rondas.")+'<div class="grid">'+h+'</div><p class="q" id="mi">Ronda 1</p></div>';
+function rd(){if(cur){var e=document.getElementById("c"+cur.i);if(e)e.textContent=""}
+if(n>=12){mend(Math.max(0,Math.min(1,(hit-tr)/Math.max(1,g))),"Reflejos en la pileta.");return}
+cur={i:Math.floor(Math.random()*6),ok:Math.random()>.25,done:0};if(cur.ok)g++;n++;document.getElementById("mi").textContent="Ronda "+n;document.getElementById("c"+cur.i).textContent=cur.ok?"🟢":"🔴";setTimeout(rd,Math.max(480,950-P.age*12))}
+for(i=0;i<6;i++)(function(i){document.getElementById("c"+i).addEventListener("pointerdown",function(){if(!cur||cur.done||cur.i!=i)return;cur.done=1;if(cur.ok)hit++;else tr++;this.textContent="✔"})})(i);rd()}
+function mg4(){var qs=pk(MQ,3),j=0,ok=0,tm,left;
+function q(){clearInterval(tm);if(j>=3){mend(ok/3,"Cuentas de entrenador.");return}var o=qs[j],op=pk(o[1].map(function(t,k){return{t:t,k:k}}),3);left=8;
+app.innerHTML=mh("Cuentas de entrenador","Respondé rápido, tenés 8 segundos por pregunta.")+'<div class="big" id="cd">8</div><p class="q">'+o[0]+'</p>'+op.map(function(x){return'<button class="opt" data-k="'+x.k+'">'+x.t+'</button>'}).join("")+'</div>';
+tm=setInterval(function(){left--;var e=document.getElementById("cd");if(e)e.textContent=left;if(left<=0){j++;q()}},1000);
+app.onclick=function(ev){var k=ev.target.getAttribute("data-k");if(k===null)return;if(+k==o[2])ok++;j++;q()}}
+q()}
+function race2(nm,L,cb,mx){hud.style.display="none";var s=P.st,sk=(s.ela+s.des+s.fue+s.rap+s.res)/5,m=.6+.4*s.en/100,me=sk*m+(s.con-50)/5+(S.mb||0)*8;S.mb=0;
+var all=(mx?pk(TEAMS,6):pk(P.sex=="f"?RNF:RNM,6)).map(function(n){return{n:n,x:0,sp:(L+Math.random()*18)/100*.55+.2}});all.push({n:P.rv.n,rv:1,x:0,sp:(L+9+(P.rv.m-ovr())*.6+Math.random()*6)/100*.55+.2});
+var mo={n:P.n,me:1,x:0,sp:me/100*.55+.2};all.push(mo);all=pk(all,8);
+var mark=Math.round(100/((L+9)/100*.55+.2));
+var h='<div class="box"><div class="day">'+nm+' · '+(window.TAG||"")+'</div><div class="big" id="clk">0.00</div><p class="m" style="text-align:center;margin:0">Marca a superar: '+(mark*.14).toFixed(2)+' s</p><div class="cdn sm" id="cdn">Preparados…</div><div id="msg" class="q" style="text-align:center">¡Atención!</div>';
+all.forEach(function(o,k){h+='<div class="ln'+(o.me?' mine':o.rv?' rvl':'')+'"><span class="nm">'+(o.rv?"⚔️":"")+o.n.split(" ")[0]+'</span><div class="tr"><b id="s'+k+'" style="left:0">🏊</b></div></div>'});
+app.innerHTML=h+'<p class="m" style="margin:10px 0 2px">Aire</p><div class="t" style="height:12px"><i id="stm" style="width:100%"></i></div><p class="m">Tenés que nadar sin parar: alterná <b>A</b> (izquierda) y <b>D</b> (derecha) todo el tiempo, o te quedás casi quieto. Tocá <b>ESPACIO</b> seguido para respirar, porque el aire baja solo y gastás más con cada brazada. Sin aire te frenás, y si respirás de más te mareás. En celular, usá los botones grandes. Cuando aparezca VIRAJE, tocá ESPACIO a tiempo.</p></div><div class="ctl"><div class="two"><button class="tap pad" id="bl"><small>A</small>🖐️ IZQ</button><button class="tap pad" id="br"><small>D</small>DER 🖐️</button></div><button class="tap" id="ba" style="height:78px;background:var(--gold)"><small>ESPACIO</small>🫁 RESPIRAR</button></div>';
+var on=0,boost=0,tk=0,fsv=0,rx=0,t0=0,last="",st=100,pr=0,nb=1e9,turned=0,cap=.13*(.6+.4*s.en/100);
+function cd(t){var e=document.getElementById("cdn");if(e){e.className="cdn";void e.offsetWidth;e.className="cdn pop2";e.textContent=t}}
+function say(t){var e=document.getElementById("msg");if(e)e.textContent=t}
+function lab(t,c){var e=document.getElementById("ba");if(e){e.innerHTML="<small>ESPACIO</small>"+t;e.style.background=c}}
+function early(){if(!on){if(!fsv){fsv=1;mo.x-=3;say("¡Salida en falso! Perdés metros")}return 1}return 0}
+function side(d){if(early())return;if(!rx){rx=Date.now()-t0;if(rx<350){mo.x+=3;say("¡Gran reacción!")}else if(rx<600)mo.x+=1.5}
+if(d==last){boost=Math.max(0,boost-.02);st=Math.max(0,st-2);say("¡Alterná los brazos!");return}
+last=d;if(st<=0)return;st=Math.max(0,st-.6);boost=Math.min(cap*(st<30?.5:1)*(mo.x>80?1.5:1),boost+.026)}
+function act(){if(early())return;if(pr&&pr.t=="t"){mo.x+=2.5;turned=1;pr=0;lab("🫁 RESPIRAR","var(--gold)");say("¡Viraje perfecto!");return}
+if(st>92){boost*=.8;say("¡Demasiado aire! Respirá menos seguido");return}st=Math.min(100,st+8)}
+function key(e){if(e.repeat)return;if(e.code=="KeyA"||e.code=="ArrowLeft")side("l");else if(e.code=="KeyD"||e.code=="ArrowRight")side("r");else if(e.code=="Space"){e.preventDefault();act()}}
+function bind(id,f){var b=document.getElementById(id);b.addEventListener("pointerdown",function(e){e.preventDefault();f()});b.addEventListener("contextmenu",function(e){e.preventDefault()})}
+bind("bl",function(){side("l")});bind("br",function(){side("r")});bind("ba",act);document.addEventListener("keydown",key);
+setTimeout(function(){cd("3")},300);setTimeout(function(){cd("2")},1100);setTimeout(function(){cd("1")},1900);
+setTimeout(function(){on=1;t0=Date.now();cd("¡YA!");say("¡Alterná A y D sin parar!")},2700+Math.random()*700);
+var iv=setInterval(function(){if(!on)return;tk++;boost=Math.max(0,boost-.011);st=Math.max(0,st-.5);if(st<=0)boost=0;
+if(!pr&&tk>=nb){pr={t:"b",u:tk+14};nb=tk+44;lab("🫁 ¡RESPIRÁ!","var(--bad)");say("¡RESPIRÁ!")}
+else if(!pr&&!turned&&mo.x>=50){pr={t:"t",u:tk+12};lab("🔄 ¡VIRAJE!","var(--bad)");say("¡VIRAJE!")}
+else if(pr&&tk>pr.u){if(pr.t=="b"){boost*=.4;st=Math.max(0,st-15);say("Te quedaste sin aire")}else{mo.x-=3;turned=1;say("Viraje flojo")}pr=0;lab("🫁 RESPIRAR","var(--gold)")}
+all.forEach(function(o,k){o.x+=o.me?o.sp*(.5+.5*Math.min(1,boost/(cap*.7)))*(st<=0?.55:1)+boost:o.sp*(1+(Math.random()-.5)*.1);var e=document.getElementById("s"+k);if(e)e.style.left=Math.max(0,Math.min(100,o.x))*.92+"%"});
+var c=document.getElementById("clk");if(c){c.textContent=(tk*.14).toFixed(2);c.style.color=tk>mark?"var(--bad)":"var(--fg)"}
+var b=document.getElementById("stm");if(b){b.style.width=st+"%";b.style.background=st<30?"var(--bad)":st>92?"var(--gold)":"var(--good)"}var c2=document.getElementById("cdn");if(c2&&mo.x>15){c2.className="cdn sm";c2.textContent="🏁 faltan "+Math.max(0,Math.ceil((100-mo.x)/2))+" m"}
+if(tk%8==0&&mo.x<100&&!pr){var r=all.slice().sort(function(a,b){return b.x-a.x}).indexOf(mo);say(mo.x>80?"¡SPRINT! Vas "+(r+1)+"º":r==0?"¡Vas primero! 🔥":"Vas "+(r+1)+"º")}
+if(mo.x>=100){clearInterval(iv);document.removeEventListener("keydown",key);
+all.forEach(function(o){o.t=o.me?tk:tk+Math.max(0,100-o.x)/o.sp});all.sort(function(a,b){return a.t-b.t});
+var ok=tk<=mark,ti='<p style="text-align:center">⏱ Tu tiempo: <b>'+(tk*.14).toFixed(2)+' s</b> '+(ok?'· ✅ ¡Hiciste marca!':'· no alcanzaste la marca ('+(mark*.14).toFixed(2)+' s)')+'</p>';if(ok)apply({con:4});
+cb(all.indexOf(mo)+1,all,ti)}},80)}
+function ach(id,t){if(P.ac.indexOf(id)<0){P.ac.push(id);P.al.push(t);S.na.push(t);S.ach.push(t)}}
+function achH(){return S.na.map(function(t){return'<div class="ban" style="font-size:16px">🏅 ¡Logro! '+t+'</div>'}).join("")}
+function rec(p,kind,nm,ti){S.na=[];P.st.fa=cl(P.st.fa+(p==1?9:p<=3?5:p<=6?0:-3));if(P.st.fa>=30&&P.spn<1){P.spn=1;ach("sp1","Primer sponsor 💼")}if(P.st.fa>=60&&P.spn<2){P.spn=2;ach("sp2","Segundo sponsor 💼💼")}if(P.st.fa>=90&&P.spn<3){P.spn=3;ach("sp3","Figura publicitaria 💼💼💼")}P.t++;P.sp+=p;S.res.push({nm:nm,p:p});
+if(p==1){P.g++;P.ws++}else P.ws=0;if(p==2)P.s2++;if(p==3)P.b++;if(p<=3)P.ps++;else P.ps=0;
+if(p==1)ach("g1","Primera victoria");if(p<=3)ach("p1","Primer podio");
+if(P.ps>=3)ach("ps3","3 podios seguidos 🔥");if(P.ps>=5)ach("ps5","5 podios seguidos 🔥🔥");if(P.ps>=10)ach("ps10","10 podios seguidos 🔥🔥🔥");
+if(P.ws>=2)ach("w2","2 victorias seguidas ⚡");if(P.ws>=4)ach("w4","4 victorias seguidas ⚡⚡");if(P.g>=10)ach("g10","10 victorias en tu carrera 👑");
+if(kind=="nat"&&p<=3)ach("n1","Medallista nacional 🇦🇷");if(kind=="nat"&&p==1)ach("n2","Campeón nacional 🏆");
+if(kind=="intl"){ach("i1","Debut internacional 🌎");if(p<=3)ach("i2","Medallista internacional 🌍");if(p<=3&&nm=="Juegos Olímpicos")ach("o1","Medallista olímpico 🥇")}
+if(ti.indexOf("Hiciste marca")>=0){P.mk++;if(P.mk>=5)ach("mk5","Hiciste marca 5 veces ⏱")}
+if(P.lp>5&&p<=3)ach("cb","Volviste de una mala racha 💪");P.lp=p}
+function trf(){var pl;do{pl=randPlace()}while(pl.ci==P.city);window.TF=pl;
+app.innerHTML='<div class="box"><div class="day">'+P.age+' años · Oferta de club</div><p class="q">📨 '+pl.kb+' ('+pl.ci+', '+(pl.co==P.ctry?pl.pv:pl.co)+') te ofrece sumarte a su equipo. Tendrías que mudarte.</p><button class="opt" onclick="trfo(1)">Acepto el cambio'+chips({con:-3,en:-8})+'</button><button class="opt" onclick="trfo(0)">Me quedo en '+P.club+chips({con:4})+'</button></div>'}
+function trfo(y){var c;if(y){var t=TF,b=rbo(t.co,t.pv)[0];c={con:-3,en:-8};for(var k in b)c[k]=(c[k]||0)+Math.round(b[k]/2);P.ctry=t.co;P.prov=t.pv;P.city=t.ci;P.club=t.kb;ach("tr","Cambiaste de club y de ciudad ✈️");if(t.co!="Argentina")ach("ex","Jugás en el exterior 🌍")}else c={con:4};
+var n=apply(c);fb(y?"Te mudaste a "+P.city+" ("+P.prov+"). Ahora competís por "+P.club+".":"Seguís en tu club.",c,n)}
+function callq(){app.innerHTML='<div class="box"><div class="day">'+P.age+' años · ¡Te llaman!</div><p class="q">📞 Te llama un entrenador de la Selección Argentina de la CADDA. Por tus podios nacionales quieren verte en un campus de evaluación. ¿Qué hacés?</p><button class="opt" onclick="callr(1)">Voy al campus a probarme'+chips({en:-14,con:3})+'</button><button class="opt" onclick="callr(0)">Prefiero seguir creciendo en mi club'+chips({con:-2,en:6})+'</button></div>'}
+function callr(y){var c,n;if(!y){P.rj++;c={con:-2,en:6};n=apply(c);fb("Rechazaste la convocatoria. Puede volver a llamarte más adelante.",c,n);return}
+var sc=ovr()+(P.st.con-50)/4+(P.st.en-60)/10+Math.random()*16;
+if(sc>=62){P.sel=true;P.aw.push("🇦🇷 Convocatoria a la Selección Argentina ("+P.age+" años)");ach("sel","Convocado a la Selección Argentina 🇦🇷");c={con:10,en:-14};n=apply(c);addIntl();fb("¡Quedaste en la Selección Argentina!",c,12)}
+else{P.np=0;c={con:-3,en:-14};n=apply(c);fb("No quedaste esta vez. Seguí mejorando y puede que te vuelvan a llamar.",c,n)}}
+function endSeason(){var r=S.res,m=r.filter(function(x){return x.p<=3}).length,o1=ovr(),d=o1-S.m0,gain=0,loss=0,best=null,worst=null;
+var rows="";K.forEach(function(k){var a=S.s0[k],b=P.st[k],dd=b-a;if(dd>0)gain+=dd;if(dd<0)loss+=dd;if(dd>0&&(!best||dd>best[1]))best=[k,dd];if(dd<0&&(!worst||dd<worst[1]))worst=[k,dd];
+rows+='<div class="lr"><span>'+N[k]+'</span><span class="ge">'+a+' → <b>'+b+'</b></span><b class="'+(dd>0?"gu":dd<0?"gd":"ge")+'">'+(dd>0?"▲ +"+dd:dd<0?"▼ "+dd:"■ 0")+'</b></div>'});
+var col=d>0?"gu":d<0?"gd":"ge",tag=d>=8?"¡Gran progreso!":d>0?"Progreso parejo":d==0?"Te mantuviste":"Bajaste de nivel";
+var h='<div class="sum"><div class="day">Balance de la temporada · '+P.age+' años</div><h1>'+(m>=3?"🏆 ¡Temporada de campeón!":m>=1?"🥈 Buena temporada":"😓 Temporada difícil")+'</h1>';
+h+='<div class="mrow"><div class="mcol"><small>MEDIA INICIAL</small><b>'+S.m0+'</b></div><div class="arr">→</div><div class="mcol"><small>MEDIA FINAL</small><b>'+o1+'</b></div></div><div class="dl '+col+'">'+(d>0?"▲ +":d<0?"▼ ":"■ ")+d+' · '+tag+'</div>';
+h+='<p class="day" style="margin:14px 0 4px">Cuentas de tus habilidades</p><div class="ledger">'+rows+'</div>';
+h+='<div class="tot"><span>Ganancias <b class="gu">+'+gain+'</b></span><span>Pérdidas <b class="gd">'+loss+'</b></span><span>Balance <b class="'+col+'">'+(gain+loss>0?"+":"")+(gain+loss)+'</b></span></div>';
+if(best)h+='<p class="m">Tu mejor inversión: <b>'+N[best[0]]+'</b> (+'+best[1]+').</p>';if(worst)h+='<p class="m">Lo que más perdiste: <b>'+N[worst[0]]+'</b> ('+worst[1]+').</p>';
+h+='<p class="day" style="margin:14px 0 4px">Competencias</p>';
+r.forEach(function(x){h+='<div class="row"><span>'+x.nm+'</span><b>'+x.p+'º '+(x.p==1?"🥇":x.p==2?"🥈":x.p==3?"🥉":"")+'</b></div>'});
+if(r.length==1)h+='<p class="m">No clasificaste al nacional esta temporada.</p>';
+h+=vsBox()+news(m,d);h+='<div class="tot"><span>Medallas <b>'+m+'</b></span><span>Racha de podios <b>'+P.ps+'</b></span><span>Media total <b>'+o1+'</b></span></div>';
+app.innerHTML=h+S.ach.map(function(t){return'<div class="ban" style="font-size:16px">🏅 ¡Logro! '+t+'</div>'}).join("")+'<button class="go" onclick="aft()">Seguir</button></div>';scrollTo(0,0)}
+function aft(){P.age+=P.step;P.idx++;if(P.idx>=P.ns){fin("Te retirás a los "+(P.age-1)+" años");return}if(P.idx%2==0){quit();return}trans(season)}
+function quit(){bars();var r=P.lr,t=r&&r>4?"Tu último resultado fue "+r+"º y se siente duro.":"Pasaron dos años de sacrificio.";
+app.innerHTML='<div class="box"><div class="day">'+P.age+' años · Momento de duda</div><p class="q">'+t+' Te preguntás si vale la pena seguir. ¿Qué hacés?</p>'+
+[["Sigo, esto recién empieza",{con:6,res:3},0],["Hablo con mi entrenador y mi familia",{con:8,en:8},0],["Me tomo un mes sin nadar",{en:15,ela:-2,con:2},0],["Dejo la natación",{},1]].map(function(o,k){return'<button class="opt" onclick="q2('+k+')">'+o[0]+(o[2]?'':chips(o[1]))+'</button>'}).join("")+'</div>'}
+function q2(k){if(k==3){fin("Decidiste dejar la natación a los "+P.age+" años");return}
+var c=[{con:6,res:3},{con:8,en:8},{en:15,ela:-2,con:2}][k];var n=apply(c);fb("Seguís adelante.",c,n);S.seq=["x"];S.i=0;
+document.querySelector(".go").setAttribute("onclick","trans(season)")}
+function cardTxt(){return"🏊 "+P.n+" · "+P.club+" ("+P.city+", "+P.prov+")\nMedia final: "+ovr()+" · 🥇"+P.g+" 🥈"+P.s2+" 🥉"+P.b+" · Competencias: "+P.t+(P.sel?" · Selección Argentina 🇦🇷":"")+"\nLogros: "+P.al.length}
+function copyC(){try{navigator.clipboard.writeText(cardTxt());document.getElementById("cp").textContent="¡Copiado!"}catch(e){document.getElementById("cp").textContent="No se pudo copiar"}}
+function fin(why){hud.innerHTML="";var o=ovr(),t=P.m>=14?"Leyenda del deporte argentino":P.m>=7?"Figura nacional":P.m>=3?"Promesa con trayectoria":"Nadador de club con orgullo",av=P.t?(P.sp/P.t).toFixed(1):"-";
+var h='<div class="card"><div class="top"><div class="ovrb">'+o+'</div><div><div class="ttl">'+t+'</div><div class="nmc">'+P.n+'</div><div class="ttl">'+P.club+' · '+P.city+'</div></div></div><p style="margin:10px 0 0">'+why+'. Carrera de '+P.start+' a '+Math.min(P.age,P.end)+' años.</p>';
+h+='<div class="cg"><span>🥇 Oros: <b>'+P.g+'</b></span><span>🥈 Platas: <b>'+P.s2+'</b></span><span>🥉 Bronces: <b>'+P.b+'</b></span><span>🏁 Competencias: <b>'+P.t+'</b></span><span>📊 Puesto medio: <b>'+av+'º</b></span><span>🇦🇷 Selección: <b>'+(P.sel?"Sí":"No")+'</b></span>';
+K.forEach(function(k){h+='<span>'+N[k]+': <b>'+P.st[k]+'</b></span>'});h+='</div><div class="lg" style="margin-top:12px">⚔️ Rival: <b>'+P.rv.n+'</b> · historial '+P.rv.w+' a '+P.rv.l+' · Fama '+P.st.fa+' · Sponsors '+(P.spn||0)+'</div>';
+var hi=P.aw.filter(function(x){return/Beca|Selección|Olímpicos|Mundial|Panamericanos|Sudamericano|Absoluto/.test(x)}).slice(-5);
+if(hi.length)h+='<p class="ttl" style="margin-top:14px">Hitos</p>'+hi.map(function(x){return'<div class="lg">'+x+'</div>'}).join("");
+if(P.al.length)h+='<p class="ttl" style="margin-top:14px">Logros ('+P.al.length+')</p>'+P.al.map(function(x){return'<div class="lg">🏅 '+x+'</div>'}).join("");
+app.innerHTML=h+'</div><button class="go" id="cp" onclick="copyC()">Copiar resumen</button> <button class="go" onclick="setup()">Empezar otra carrera</button>';scrollTo(0,0)}
+
+setup();
 </script>
 </body>
 </html>
